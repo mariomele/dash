@@ -24,7 +24,7 @@ function p3(){
       const h=rc.intersectObjects(P3.tw.children,true)[0];let o=h&&h.object;while(o&&!o.userData.id)o=o.parent;if(o){ST.foc=o.userData.id;ST.giro='0';show()}});
     r.domElement.addEventListener('pointermove',e=>{const b=r.domElement.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(pt,cam);r.domElement.style.cursor=rc.intersectObjects(P3.tw.children,true).length?'pointer':'grab'});
   }
-  const r=P3.r;host.appendChild(r.domElement);
+  const r=P3.r;host.appendChild(r.domElement);P3.host=host;
   if(P3.seaM)P3.seaM.color.set(document.documentElement.dataset.tema==='scuro'?0x2b3a4a:0xbfd0d4);
   // terreno: ricostruito solo quando cambia inquadratura o modo
   const key=S.mode+(S.vb||[]).map(v=>v.toFixed(1)).join(',');
@@ -40,7 +40,7 @@ function p3(){
         const m=new T.Mesh(g,[c.a===S.home?hm:lm,sm]);m.castShadow=m.receiveShadow=true;P3.ground.add(m)})});
       // la camera inquadra il gruppo delle sedi, non tutta la terra: torri e distanze restano in proporzione
       const xs=S.items.map(i=>X(i.x)),zs=S.items.map(i=>Z(i.y));P3.sp=Math.max(14,Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs));
-      P3.ctr=[(Math.max(...xs)+Math.min(...xs))/2,(Math.max(...zs)+Math.min(...zs))/2];P3.camGoal={r:P3.sp*3+34,el:.88};
+      P3.ctr=[(Math.max(...xs)+Math.min(...xs))/2,(Math.max(...zs)+Math.min(...zs))/2];P3.camGoal={r:P3.sp*3.7+40,el:.9};
     }else{const n=S.items.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),sp=16,w=cols*sp+10,d=rows*sp+10;P3.s=1;
       const base=new T.Mesh(new T.RoundedBoxGeometry(w,3,d,4,1.4),cream);base.position.y=-1.5;base.receiveShadow=true;P3.ground.add(base);
       for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const t=new T.Mesh(new T.BoxGeometry(sp-2.5,.3,sp-2.5),edge);t.position.set((i-(cols-1)/2)*sp,.15,(j-(rows-1)/2)*sp);t.receiveShadow=true;P3.ground.add(t)}
@@ -59,19 +59,19 @@ function p3(){
     const x=S.mode==='map'?(it.x-P3.c[0])*P3.s:it.x*16,z=S.mode==='map'?(it.y-P3.c[1])*P3.s:it.y*16;t.g.position.set(x,0,z)});
   Object.keys(P3.T).forEach(id=>{if(!seen[id]){P3.tw.remove(P3.T[id].g);delete P3.T[id]}});
   if(S.cam!=null&&!P3.user)P3.az=S.cam;
-  const fit=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);r.domElement.style.width='100%';r.domElement.style.height='100%';P3.cam.aspect=w/h;if(host.closest('.pcmd'))P3.cam.setViewOffset(w,h,-w*.08,-h*.1,w,h);else P3.cam.clearViewOffset();P3.cam.updateProjectionMatrix()};fit();
-  if(!P3.ro){P3.ro=new ResizeObserver(()=>{const h=r.domElement.parentNode;if(h){const w=h.clientWidth,hh=h.clientHeight;r.setSize(w,hh,false);P3.cam.aspect=w/Math.max(1,hh);if(h.closest('.pcmd'))P3.cam.setViewOffset(w,hh,-w*.08,-hh*.1,w,hh);P3.cam.updateProjectionMatrix()}})}P3.ro.disconnect();P3.ro.observe(host);
+  const fit=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);r.domElement.style.width='100%';r.domElement.style.height='100%';P3.cam.aspect=w/h;if(host.closest('.pcmd'))P3.cam.setViewOffset(w,h,w*.27,-h*.13,w,h);else P3.cam.clearViewOffset();P3.cam.updateProjectionMatrix()};fit();
+  if(!P3.ro){P3.ro=new ResizeObserver(()=>{const h=r.domElement.parentNode;if(h){const w=h.clientWidth,hh=h.clientHeight;r.setSize(w,hh,false);P3.cam.aspect=w/Math.max(1,hh);if(h.closest('.pcmd'))P3.cam.setViewOffset(w,hh,w*.27,-hh*.13,w,hh);P3.cam.updateProjectionMatrix()}})}P3.ro.disconnect();P3.ro.observe(host);
   if(!P3.run){P3.run=1;P3.az0=P3.az0??.6;const v=new T.Vector3(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const loop=t=>{if(!r.domElement.isConnected){P3.run=0;return}requestAnimationFrame(loop);
       // camera: si avvicina dolcemente all'inquadratura della scena, finché l'utente non la prende in mano
       if(P3.camGoal&&!P3.user){const g=P3.camGoal,az=P3.az??.6;P3.az0+=(az-P3.az0)*(still?1:.025);const tg=P3.oc.target;
         P3.cam.position.lerp(v.set(tg.x+g.r*Math.sin(P3.az0)*Math.cos(g.el),tg.y+g.r*Math.sin(g.el),tg.z+g.r*Math.cos(P3.az0)*Math.cos(g.el)),still?1:.06)}
       P3.oc.update();
-      const box=host.getBoundingClientRect(),put=[];
+      const hs=P3.host,box=hs.getBoundingClientRect(),put=[];
       Object.entries(P3.T).forEach(([id,o])=>{o.h+=(o.goal-o.h)*(still?1:.08);o.body.scale.set(o.fw,o.h,o.fw);o.body.position.y=o.h/2;o.cap.scale.set(o.fw,1,o.fw);o.cap.position.y=o.h+.25;
         const k=o.me?1+.25*Math.sin(t/300):1;o.ring.scale.set(o.fw*.9*k,o.fw*.9*k,1);o.ring.material.opacity=o.me?.75:.45;
         // il vessillo HTML segue la cima della torre
-        const e=host.parentNode&&host.parentNode.querySelector(`.pb[data-id="${CSS.escape(id)}"]`);if(!e)return;v.set(o.g.position.x,o.h+1.2,o.g.position.z).project(P3.cam);
+        const e=hs.parentNode&&hs.parentNode.querySelector(`.pb[data-id="${CSS.escape(id)}"]`);if(!e)return;v.set(o.g.position.x,o.h+1.2,o.g.position.z).project(P3.cam);
         put.push([e,(v.x+1)/2*box.width,(1-v.y)/2*box.height,v.z>1])});
       put.sort((a,b)=>a[2]-b[2]).forEach((p,i)=>{let y=p[2];for(let k=0;k<i;k++){const q=put[k];if(Math.abs(q[1]-p[1])<110&&Math.abs(q[4]-y)<24)y=q[4]+24}p[4]=y;
         p[0].style.left=(p[1]/box.width*100).toFixed(2)+'%';p[0].style.top=(y/box.height*100).toFixed(2)+'%';p[0].style.visibility=p[3]?'hidden':''});

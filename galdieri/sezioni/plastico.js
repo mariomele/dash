@@ -117,7 +117,7 @@ function p3sedeSet(S,host){if(!P3.rm)return;const cur=S.cur,n=P3.rm.length,W=P3.
 function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,PW=44,PD=36,ISO=n===3,RD=ISO?PW:PD,EL=ISO?.62:.72;
   // disposizione: tra 1 fila, 2+1 (o colonna con 2 sedi) sceglie quella che, vista dalla camera, riempie meglio lo spazio libero (in copertina la slide copre la destra)
   const hs=document.querySelector('.pbd .p3'),W0=hs&&hs.clientWidth||1200,H0=hs&&hs.clientHeight||700,cmd=!!(hs&&hs.closest('.pcmd')),
-    fw=cmd?Math.max(.3,(W0-Math.min(W0*.54,920)-70)/W0):.8,fh=cmd?Math.max(.4,(H0-340)/H0):.88,tf=2*Math.tan(16*Math.PI/180),
+    fw=cmd?Math.max(.3,(W0-Math.min(W0*.54,920)-70)/W0):.8,NB=cmd&&parseFloat(getComputedStyle(hs.closest('.pcmd')).getPropertyValue('--nb'))||110,fh=cmd?Math.max(.4,(H0-230-NB)/H0):.88,tf=2*Math.tan(16*Math.PI/180),
     dist=(c,az)=>{const r=Math.ceil(n/c),bw=c*PW+10,bd=r*RD+10,pw=bw*Math.cos(az)+bd*Math.sin(az),pd=(bw*Math.sin(az)+bd*Math.cos(az))*Math.sin(EL)+12;return Math.max(pw/(fw*W0/H0),pd/fh)/tf*1.16};
   let cols=Math.min(2,n),AZ=.45;for(let c=cols;c<=Math.min(3,n);c++)[.15,.3,.45].forEach(a=>{if(dist(c,a)<dist(cols,AZ)){cols=c;AZ=a}});
   // tre divisioni: 3/4 di un quadrato visto in isometria, una per quarto; il quarto davanti (verso la camera) resta un giardino e non copre le altre

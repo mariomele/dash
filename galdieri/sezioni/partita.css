@@ -128,7 +128,7 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 .pcw.cz{display:none}.pchd{cursor:pointer;user-select:none}.pchd:hover{opacity:.75}.pccard.cz>:not(.pchd){display:none}
 .pcside .psim>h3{display:block;font:500 10px/1.2 var(--mo);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 8px;padding:0;background:none;border:0}
 /* l'infografica proiettata nella home */
-.pcslide{z-index:5;position:absolute;right:30px;top:44px;bottom:112px;width:min(54vw,920px);display:flex;flex-direction:column;gap:10px;padding:18px 20px 14px;overflow:hidden}
+.pcslide{z-index:5;position:absolute;right:30px;top:44px;bottom:var(--nb,112px);width:min(54vw,920px);display:flex;flex-direction:column;gap:10px;padding:18px 20px 14px;overflow:hidden}
 .pcslide.nuova{animation:pcflip .9s cubic-bezier(.2,.8,.2,1)}@keyframes pcflip{from{opacity:0;transform:perspective(1600px) rotateY(-16deg) translateX(80px) scale(.96)}}
 .pcslide header h2{margin:6px 0 2px;font-size:24px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}.pcslide header p{margin:0;color:var(--mu);font-size:13.5px}
 .pcsb{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}.pcsb>.card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important}
@@ -142,3 +142,7 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 @media(max-width:620px){.pbd.azienda,.pbd.sede{aspect-ratio:1/1}}
 .pcmap .pbd.azienda,.pcmap .pbd.sede{aspect-ratio:auto}
 @media(max-width:620px){.pbd .p3lab.az,.pbd .p3lab.az.on{transform:translate(-50%,-100%) scale(.78);padding:4px 7px}.pbd .p3lab.az small{display:none}}
+/* spazio per i nastri in basso: cresce col loro numero (32px l'uno + 6 di distacco), così slide, card e plastico non finiscono sotto */
+.pcmd{--nb:88px}.pcmd:has(.pcnastri>:nth-child(2)){--nb:126px}.pcmd:has(.pcnastri>:nth-child(3)){--nb:164px}.pcmd:has(.pcnastri>:nth-child(4)){--nb:202px}.pcmd:not(:has(.pcnastri>*)){--nb:44px}
+.pcmd .pcside{bottom:var(--nb)}
+.pcmd .pcttl{max-height:calc(100% - 54px - var(--nb));overflow:auto;scrollbar-width:thin}

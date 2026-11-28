@@ -54,6 +54,8 @@ footer{color:var(--mut);font-size:11.5px;padding-bottom:40px}
 .chips button[aria-pressed=true]{color:var(--tx);border-color:var(--ac)}.chips button.me{color:var(--met)}
 .ok{color:var(--grn);font-weight:400}.sub{display:block;color:var(--mut);font-size:11px;white-space:normal}
 table.mx td,table.mx th{text-align:center}table.mx td:first-child{text-align:left;white-space:normal;min-width:150px}
+.gmx td:first-child{min-width:200px;max-width:260px}.gmx th{white-space:normal;min-width:76px;max-width:110px;line-height:1.3;vertical-align:bottom}
+.gmt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}.gmm summary{cursor:pointer;font-size:11px;color:var(--mut);margin-top:3px;list-style:none}.gmm summary::before{content:'▸ '}.gmm[open] summary::before{content:'▾ '}.gmm summary::-webkit-details-marker{display:none}
 em.up{color:var(--grn);font-style:normal}em.dn{color:var(--red);font-style:normal}
 .maprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 .map{width:100%;max-height:640px}.map .rg path{fill:var(--p2);stroke:var(--ln);stroke-width:.8}.map circle{fill:var(--ac);stroke:var(--bg);stroke-width:1.2;opacity:.9}.map circle.me{fill:var(--me)}.map circle.t-altro{opacity:.55}
@@ -343,7 +345,7 @@ table.vm th{white-space:normal;min-width:64px;vertical-align:bottom}table.vm td{
 .pkh td:first-child{white-space:nowrap}.pkd{margin-top:10px;font-size:13px}.pkd dt{font-weight:600;margin-top:6px}.pkd dd{margin:0;color:var(--mut)}.pkme h4{margin:12px 0 4px;font:600 10.5px var(--mono);text-transform:uppercase;color:var(--mut)}
 @media(max-width:620px){.pko{grid-template-columns:1fr}.lt.open .pkt2{grid-template-columns:1fr}.lt.open .pki.sm{height:220px}.pkb{width:74px}.pkb .pki{height:140px}}
 .disc.stale{border-color:var(--red);color:var(--tx)}.disc{font-size:12.5px;color:var(--mut);border:1px dashed var(--ln);border-radius:8px;padding:8px 12px;margin:0 0 14px}
-#qgR{grid-template-columns:repeat(4,1fr)}@media (max-width:900px){#qgR{grid-template-columns:repeat(2,1fr)}}.qg>a.qd b{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qg>a.qd span{color:var(--tx);opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qg>a.qd b{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qg>a.qd span{color:var(--tx);opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .qg>a{transition:opacity .4s}.qg>a.nw{animation:qgIn .5s}@keyframes qgIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.qg>a.nw{animation:none}}
 .rkn{display:inline-block;background:#fff;color:#111;border-radius:5px;padding:3px 4px;font-size:9.5px;line-height:1.15;max-width:74px;text-align:center}.rkn.me,.lsl img.me{outline:2px solid var(--me)}
 .rkref{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;color:var(--tx);text-align:center}.rkref img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}
@@ -415,13 +417,25 @@ tr.subr td{font-size:12px;color:var(--mut)}tr.subr td:first-child{padding-left:1
 .pdvg{margin-top:14px}.pdvg>summary{cursor:pointer;font-weight:600;padding:4px 0}.pdvg[open]>summary{margin-bottom:12px}.pvgr summary{cursor:pointer}
 @media (max-width:620px){.hmh .hmt{font-size:15px}.hmn b{font-size:17px}#home .kpis{grid-template-columns:1fr 1fr}#home .kpis>.kpi{padding:12px}#home .kpi b{font-size:22px}}
 /*__SEZIONI_CSS__*/
+/* menu completo (☰ Menu): tutte le aree e le sezioni, a tutto schermo sul telefono */
+.mnb{flex:none;font:600 13px/1 inherit;padding:8px 13px;border-radius:999px;border:1px solid transparent;background:var(--ink,#24262a);color:var(--bg,#fff);cursor:pointer;white-space:nowrap}
+#mnu{border:0;padding:0;border-radius:18px;width:min(1000px,94vw);max-height:86vh;background:var(--bg);color:var(--ink,inherit);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#mnu[open]{display:flex;flex-direction:column}#mnu::backdrop{background:rgba(20,22,26,.45);backdrop-filter:blur(3px)}
+#mnu header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--ln)}#mnu header b{font-size:17px}
+.mnx{font-size:24px;line-height:1;border:0;background:none;color:inherit;cursor:pointer;padding:4px 8px}
+.mng{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px 22px;padding:16px 20px 24px;overflow:auto;min-height:0}
+.mng h4{margin:0 0 6px;font:600 11px/1 var(--mo,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.mng a{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:inherit}.mng a:hover,.mng a[aria-current]{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.mng a b{display:block;font-size:14px}.mng a small{display:block;font-size:12px;color:var(--mu);line-height:1.35;margin-top:2px}
+@media (max-width:620px){#mnu{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.mng{grid-template-columns:1fr}.mng a{padding:11px 10px}}
 </style></head><body>
 <div class="bar"><div class="wrap">
-  <div class="r1"><a class="logo" href="#"><span id="lgw"></span><i class="lgt"><b id="lg1"></b><span id="lg2"></span></i></a><nav class="tabs" id="areas"></nav><input id="q" type="search" placeholder="Cerca azienda" aria-label="Cerca azienda"></div>
+  <div class="r1"><a class="logo" href="#"><span id="lgw"></span><i class="lgt"><b id="lg1"></b><span id="lg2"></span></i></a><button id="mnb" class="mnb" type="button" onclick="menuApri()" aria-haspopup="dialog">☰ Menu</button><nav class="tabs" id="areas"></nav><input id="q" type="search" placeholder="Cerca azienda" aria-label="Cerca azienda"></div>
   <div class="r2"><nav class="tabs" id="secs"></nav><span id="slg"></span></div>
 </div></div>
 <main class="wrap" id="main"></main>
 <nav class="pager" id="pager"></nav>
+<dialog id="mnu" aria-label="Tutte le sezioni"></dialog>
 <footer class="wrap" id="foot"></footer>
 <div id="tip" hidden></div>
 <script>
@@ -450,10 +464,10 @@ const dvk=id=>{const b=String(id).split('~')[0];return DVC[b]?b:DIVOF[b]},dc=id=
 // profilo dell'azienda (data/profilo.json, Fase 0 · Ricognizione): archetipo, sezioni spente per il settore, risorse, lenti e consiglieri della Partita. ?tutto=1 riaccende tutto
 const PRF=D.profilo||{},PRF_OFF=new URLSearchParams(location.search).has('tutto')?[]:((PRF.moduli||{}).off||[]).map(x=>x.id||x);
 // aree → sezioni. Sezione nuova: una riga in NAVA e una in SEC
-const NAVA=[['sintesi','Sintesi',['partita','home','regia','gruppo']],['concorrenti',W1('Divisioni','Concorrenti'),['confronto','classifica','dossier','storico','gamma','segnali']],['relazioni','Relazioni',['rete','pressione','testa','bolle','visibilita','cronologia']],['mercato','Mercato',['export','stabilimenti','osint']],['marketing','Marketing',['standing','marchio','pack','sito','fdclass','social','engag','tono','pubblicita','seo','seo2','trends','reputazione','geo2','llmm']],['analisi','Analisi esperti',['amarca','asales','amkt','apov']],['azienda','Azienda',['organigramma']],['dati','Dati',['fonti']]];
-const SEC={partita:['La partita',partita,'La situazione come in un gioco di strategia: chi è dove, quanto è forte, cosa si muove e la prossima mossa. Tocca un\'azienda, una lente o una domanda.'],
-  home:['Home',home,W1('Il gruppo in breve: i numeri, le divisioni e un riassunto di ogni sezione. Un clic apre il dettaglio.','In breve: i numeri, le aziende e un riassunto di ogni sezione. Un clic apre il dettaglio.'),'home',1],
-  regia:['Regia',regia,W1('Il gruppo in una schermata: come stanno le '+A.length+' divisioni e cosa è successo di recente.','Il quadro in una schermata: dove siamo rispetto agli altri e cosa è successo di recente.')],
+const NAVA=[['sintesi','Sintesi',['partita','regia','home','gruppo']],['concorrenti',W1('Divisioni','Concorrenti'),['confronto','classifica','dossier','storico','gamma','segnali']],['relazioni','Relazioni',['rete','pressione','testa','bolle','visibilita','cronologia']],['mercato','Mercato',['export','stabilimenti','osint']],['marketing','Marketing',['standing','marchio','pack','sito','fdclass','social','engag','tono','pubblicita','seo','seo2','trends','reputazione','geo2','llmm']],['analisi','Analisi esperti',['amarca','asales','amkt','apov']],['azienda','Azienda',['organigramma']],['dati','Dati',['fonti']]];
+const SEC={partita:['La partita',partita,'Parti da qui: come stiamo, in un minuto. La situazione come in un gioco di strategia: chi è dove, quanto è forte, cosa si muove e la prossima mossa.'],
+  home:['Indice',home,W1('Ogni sezione in breve, per scegliere dove approfondire: i numeri del gruppo, le divisioni e un riassunto di ogni area. Un clic apre il dettaglio.','Ogni sezione in breve, per scegliere dove approfondire: i numeri, le aziende e un riassunto di ogni area. Un clic apre il dettaglio.'),'home',1],
+  regia:['Le novità',regia,W1('Cosa si è mosso di recente nelle '+A.length+' divisioni: fatti degli ultimi 30 giorni, mappa con le ultime notizie e dove sta ogni divisione su ogni misura.','Cosa si è mosso di recente: fatti degli ultimi 30 giorni, mappa con le ultime notizie e dove siamo su ogni misura rispetto agli altri.')],
   gruppo:['Il gruppo',gruppo,'Come è fatto '+(MG.nome||'il gruppo')+': società, divisioni e marchi, con ricavi, utile e dipendenti dell\'ultimo bilancio. Ogni numero porta alla sua fonte.'],
   confronto:['Confronto',confronto,W1('Tutte le divisioni','Tutte le aziende')+' e tutti i numeri. Tocca un\'intestazione per ordinare, il simbolo accanto al valore dice da dove viene.'],
   classifica:['Classifica',classifica,'Una metrica alla volta.'],
@@ -493,6 +507,15 @@ const SEC={partita:['La partita',partita,'La situazione come in un gioco di stra
   fonti:['Sui dati',fonti,'Come leggere i numeri e da dove vengono.']};
 // una sezione il cui file dati manca non compare nel menu (4° campo di SEC), salvo che il 5° campo dica che il file è facoltativo
 NAVA.forEach(a=>a[2]=a[2].filter(s=>(!SEC[s][3]||D[SEC[s][3]]||SEC[s][4])&&!(F1&&FASE1_HIDE.includes(s))&&!PRF_OFF.includes(s)&&(F1||s!=='gruppo')));NAVA.splice(0,NAVA.length,...NAVA.filter(a=>a[2].length));
+// Sintesi: quattro pagine con un compito ciascuno, in ordine di lettura
+// menu completo: tutte le aree e le sezioni con una riga che spiega cosa c'è; si apre da «☰ Menu» in alto e dalla cornice della home, anche sul telefono
+const frase=t=>{const x=String(t||'').replace(/<[^>]+>/g,'').trim(),m=x.match(/^.*?[.!?](?=\s|$)/);return m?m[0]:x};
+function menuApri(){const d=document.getElementById('mnu'),cur=location.hash.slice(1)||ORD[0];if(!d)return;
+  if(cur==='partita'&&ST.giro!=='0'){ST.giro='0';show()} // il giro si ferma mentre si sceglie
+  d.innerHTML=`<header><b>Tutte le sezioni</b><button type="button" class="mnx" aria-label="Chiudi">×</button></header><div class="mng">${NAVA.map(a=>`<section><h4>${esc(a[1])}</h4>${a[2].map(x=>`<a href="#${x}"${x===cur?' aria-current="page"':''}><b>${esc(SEC[x][0])}</b><small>${esc(frase(SEC[x][2]))}</small></a>`).join('')}</section>`).join('')}</div>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest('a,.mnx'))d.close()};d.showModal()}
+const SPATH={partita:'come stiamo, in un minuto',regia:'cosa si è mosso di recente',home:'ogni sezione in breve',gruppo:'com\'è fatto il gruppo'};
+const spath=id=>{const L=NAVA[0][2].filter(s=>SPATH[s]&&SEC[s]);return L.includes(id)&&L.length>1?`<nav class="spath" aria-label="Da dove iniziare">${L.map((s,i)=>`<a href="#${s}"${s===id?' aria-current="page"':''}><i>${i+1}</i><b>${esc(SEC[s][0])}</b><small>${esc(SPATH[s])}${i===0?' · parti da qui':''}</small></a>`).join('')}</nav>`:''};
 const ORD=NAVA.flatMap(a=>a[2]),ST={sort:MET[0].k,dir:-1,m:MET[0].k,f:'',q:'',L:{sedi:1,export:1,osint:1}};
 // analisi con un punto di vista per divisione: forma nuova {gruppo:{…},per:{<id>:{…}}}; la forma vecchia (un oggetto solo) vale come prima. Adattatore unico per esperto(), pov(), lenti()
 const PDV=k=>{const X=D[k];return X&&(X.per||X.gruppo)?{me:X.per?.[ME]||null,g:X.gruppo||null}:{me:X||null,g:null}};
@@ -511,58 +534,9 @@ const days=d=>(Date.now()-new Date(d))/864e5;
 const rank=k=>A.filter(a=>a.f&&typeof(a.f[k]||[])[0]==='number').sort((a,b)=>b.f[k][0]-a.f[k][0]);
 const feed=it=>`<ul class="feed">${it.map(n=>`<li><time>${new Date(n.d).toLocaleDateString('it-IT',{day:'2-digit',month:'short'})}</time><b>${esc(nm(n.id))}</b><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)} <em>· ${esc(n.s)}</em></a></li>`).join('')||'<li>Nessuna notizia.</li>'}</ul>`;
 
-// Quadro generale (quadro generale): un riquadro per modulo presente, clic = apre la sezione
+// piccoli aiuti per i riassunti: linea di tendenza, variazione %, colore della variazione
 const qSp=(a,c)=>{const v=a.filter(x=>x!=null);if(v.length<2)return'';const mn=Math.min(...v),mx=Math.max(...v);return`<svg viewBox="0 0 120 24" preserveAspectRatio="none"><polyline points="${a.map((x,i)=>(i*120/(a.length-1)).toFixed(1)+','+(22-(x-mn)/((mx-mn)||1)*20).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`};
 const qP=(a,b)=>a?100*(b/a-1):null,qF=p=>p==null?'–':(p>0?'+':'')+Math.round(p)+'%',qC=p=>p==null?'#8796a8':p>=3?'#3fb950':p<=-3?'#ef6f6c':'#f5a524';
-function quadro(){
-  const T=[],t=(h,k,n,v,d,c,sv='')=>T.push(`<a href="#${h}" style="--qc:${c}"><small>${k}</small><b>${n}</b><span>${v}</span>${sv}<em>${d}</em></a>`);
-  const pos=(r,id=ME)=>{const i=r.indexOf(id);return i<0?'—':(i+1)+'° su '+r.length};
-  // concorrenti: notizie per settimana, ultime 13
-  const wk=[];for(let i=12;i>=0;i--)wk.push(N.filter(n=>(F1||n.id!==ME)&&days(n.d)>=i*7&&days(n.d)<(i+1)*7).length);
-  const s30=N.filter(n=>(F1||n.id!==ME)&&days(n.d)<=30);t('segnali',W1('Notizie','Concorrenti'),s30.length+' notizie','in 30 giorni, su '+new Set(s30.map(n=>n.id)).size+' aziende',s30[0]?'Ultima: '+esc(nm(s30[0].id)):'','#5b9cf0',qSp(wk,'#5b9cf0'));
-  const S=D.storico;if(S){const yr=(id,y)=>(((S[id]||{}).rev||[]).find(x=>x[0]===y)||[])[1],mr=((S[ME]||{}).rev||[]).filter(x=>x[1]!=null),y0=(mr[0]||[])[0],y1=(mr[mr.length-1]||[])[0],g=id=>yr(id,y0)!=null&&yr(id,y1)!=null&&y0!==y1?qP(yr(id,y0),yr(id,y1)):null; // stessi anni per tutti
-   
-    const r=A.map(a=>a.id).filter(id=>g(id)!=null).sort((a,b)=>g(b)-g(a)),me=(S[ME]||{}).rev||[];
-    if(r.length)t('storico','Crescita ricavi',qF(g(ME)),pos(r)+' per crescita '+y0+'-'+y1,'Primo: '+esc(nm(r[0]))+' '+qF(g(r[0]))+(A.length>r.length?' · '+(A.length-r.length)+' senza i due anni':''),qC(g(ME)),qSp(me.map(x=>x[1]),qC(g(ME))))}
-  const E=D.export;if(E){const tot=y=>Object.values(E.it).reduce((s,c)=>s+((c[y]||[])[0]||0),0),ys=E.anni.map(tot),P=E.parz,p=P?qP(P.v[0],P.v[1]):qP(ys[ys.length-2],ys[ys.length-1]);
-    t('export','Export '+(E.rp||'IT'),Math.round(ys[ys.length-1]/1e6).toLocaleString('it-IT')+' M€','anno '+E.anni[E.anni.length-1]+' · codici del settore',(P?P.per+' '+P.a[1]+' ':'sull\'anno prima ')+`<b style="color:${qC(p)}">${qF(p)}</b> · dal ${E.anni[0]} ${qF(qP(ys[0],ys[ys.length-1]))}`,qC(p),qSp(ys,qC(p)));
-    const y1=String(E.anni[E.anni.length-1]),y0=String(E.anni[E.anni.length-2]),M2=E.dest.map(d=>({n:d.nome,p:qP(d.v[y0],d.v[y1])})).filter(x=>x.p!=null).sort((a,b)=>b.p-a.p);
-    if(M2.length>2)t('export','Mercati',esc(M2[0].n)+' '+qF(M2[0].p),'la destinazione che cresce di più nel '+y1,'Giù: '+M2.slice(-2).reverse().map(x=>esc(x.n)+' '+qF(x.p)).join(', '),'#3fb950')}
-  const Z=(D.social||{}).az;if(Z){const f=id=>((Z[id]||{}).ig||{}).fol,r=A.map(a=>a.id).filter(id=>f(id)!=null).sort((a,b)=>f(b)-f(a)),ig=(Z[ME]||{}).ig||{};
-    t('social','Instagram',f(ME)!=null?fmt(f(ME))+' follower':'—',pos(r)+' per follower',ig.er!=null?'Engagement '+fmt(ig.er,{dec:2,u:'%'})+' · '+fmt(ig.ppm,{dec:1})+' post al mese':'','#c678dd')}
-  const AD=(D.ads||{}).az;if(AD){const n=k=>(((AD[k]||{}).meta||{}).n||0)+(((AD[k]||{}).google||{}).n||0),r=A.map(a=>a.id).sort((a,b)=>n(b)-n(a)),c=n(ME)>=n(r[0])?'#3fb950':n(ME)?'#f5a524':'#ef6f6c';
-    t('pubblicita','Pubblicità',n(ME)+' annunci attivi',pos(r),'Più attivo: '+esc(nm(r[0]))+' ('+n(r[0])+') · '+r.filter(k=>n(k)).length+' marchi con annunci',c)}
-  const G=(D.seo||{}).dom;if(G){const e=id=>(G[id]||{}).etv,r=A.map(a=>a.id).filter(id=>e(id)!=null).sort((a,b)=>e(b)-e(a));
-    t('seo','Google',e(ME)!=null?fmt(Math.round(e(ME)))+' visite/mese':'—',pos(r)+' per traffico stimato','Primo: '+esc(nm(r[0]))+' · stima di terzi','#5b9cf0')}
-  const R=(D.reput||{}).geo;if(R&&R.r.length){const c={};R.r.forEach(y=>(y.cit||[]).forEach(id=>c[id]=(c[id]||0)+1));const r=Object.keys(c).sort((a,b)=>c[b]-c[a]),m=c[ME]||0;
-    t('reputazione','Risposte AI',m+' su '+R.r.length,'risposte che ci nominano',r.length?'Più citato: '+esc(nm(r[0]))+' ('+c[r[0]]+')':'',m?'#f5a524':'#ef6f6c')}
-  if(O&&OI.length){const y=OI.filter(o=>days(o.d)<=365),c={};y.forEach(o=>c[o.id]=(c[o.id]||0)+1);const r=Object.keys(c).sort((a,b)=>c[b]-c[a]);
-    t('osint','OSINT',y.length+' segnali','in 12 mesi su '+r.length+' aziende',r.length?'Più attivo: '+esc(nm(r[0]))+' ('+c[r[0]]+')':'','#2ec4b6')}
-  const PR=F1?[]:press();if(PR.length)t('pressione','Pressione competitiva',esc(nm(PR[0].id)),'il concorrente più vicino a noi','Indice '+Math.round(PR[0].v)+' su 100 · valutazione','#ef6f6c');
-  if(BX){const r=bxRank(),i=r.indexOf(ME);if(i>=0)t('marchio','Logo',(i+1)+'° su '+r.length,'classifica dei loghi · '+(BXT[ME]?.k||''),'Primo: '+esc(nm(r[0]))+' · Mondo '+(BXT[ME]?.w??'—')+'/10','#c678dd')}
-  for(const[h,X,l]of[['sito',D.sito,'Sito web'],['fdclass',D.feed,'LinkedIn']])if(X){const R=rkList(X),x=R.find(rkMe);if(x)t(h,l,x.rk+'° su '+R.length,'voto '+fmt(x.m,{dec:2})+'/5 · '+RKC(x.m),'Primo: '+esc(rkNm(R[0]))+' '+fmt(R[0].m,{dec:2})+(x.e?' · «'+esc(x.e)+'»':''),x.rk===1?'#3fb950':x.m>=3.3?'#f5a524':'#ef6f6c')}
-  // Scoperte: dettagli presi dalle sezioni interne, scelti a caso a ogni apertura
-  const F=[],pk=(a,n)=>a.slice().sort(()=>Math.random()-.5).slice(0,n),cut=(x,n=150)=>{x=String(x||'');return x.length>n?x.slice(0,n).replace(/\s\S*$/,'')+'…':x},dt=d=>String(d||'').split('-').reverse().join('/'),
-   f=(h,k,b,v,e,c)=>F.push(`<a href="#${h}" class="qd" style="--qc:${c}"><small>${k}</small><b>${esc(cut(b,70))}</b>${v?`<span>${esc(cut(v))}</span>`:''}<em>${e}</em></a>`);
-  pk(OI.filter(o=>days(o.d)<=365),6).forEach(o=>f('osint','OSINT · '+esc(OC[o.c]||''),nm(o.id)+': '+o.t,o.n,dt(o.d)+(o.luogo?' · '+esc(o.luogo):''),CC(o.c)));
-  pk(N.filter(n=>(F1||n.id!==ME)&&days(n.d)<=45),5).forEach(n=>f('segnali','Notizia · '+esc(nm(n.id)),n.t,'',esc(n.s||'')+' · '+dt(n.d),'#5b9cf0'));
-  for(const[k,l,h]of[['sales','Analisi Sales','asales'],['mkt','Analisi Marketing','amkt']]){const E=PDV(k).me;if(!E)continue;
-    (E.punti||[]).forEach(p=>f(p.sez&&ORD.includes(p.sez)?p.sez:h,'Da '+l,p.t,p.dati&&!/\.json/.test(p.dati)?p.dati:p.x,'Cosa fare: '+esc(cut(p.az,80)),'#e5c07b'));
-    const W=E.swot||{};[['opportunita','Opportunità','#3fb950'],['minaccia','Minaccia','#ef6f6c']].forEach(([w,n,c])=>(W[w]||[]).forEach(x=>{const m=String(x).match(/^([^:.;]+)[:.;]\s*([\s\S]*)$/)||[0,x,''];f(h,n+' · '+l,m[1],m[2],'Dalla SWOT',c)}));
-    (E.batt||[]).forEach(b=>f(h,'Battlecard · '+esc(nm(b.id)),'Cosa dire contro '+nm(b.id),b.risposta,'Noi: '+esc(cut(b.noi,80)),'#ef6f6c'))}
-  const GA=D.gamma;if(GA){const v=(id,k)=>((GA.az[id]||{})[k]||[])[0],ids=Object.keys(GA.az).filter(i=>i!==ME);
-    GA.assi.forEach(([k,l])=>{const c=ids.filter(i=>v(i,k)>0);
-      if(v(ME,k)>0&&c.length<=2)f('gamma','Gamma · nostro punto raro',l+(c.length?': noi e altri '+c.length:': solo noi'),(GA.az[ME][k]||[])[1],c.length?'Anche: '+c.map(i=>esc(nm(i))).join(', '):W1('Nessun\'altra divisione la fa','Nessun concorrente la fa'),'#3fb950');
-      else if(v(ME,k)===0&&c.length>=ids.length/2)f('gamma','Gamma · ci manca',l+': ce l\'hanno '+c.length+' su '+ids.length,'La fanno '+c.map(nm).join(', ')+'.','Nella nostra gamma non c\'è','#ef6f6c')})}
-  for(const[id,z]of Object.entries((D.social||{}).az||{})){const p=((z.ig||{}).top||[])[0];if(p)f('social','Post più apprezzato · '+esc(nm(id)),fmt(p.l)+' mi piace · '+fmt(p.c)+' commenti',p.t,'Instagram · '+dt(p.d),'#c678dd');
-    if(z.tono&&z.tono.frase)f('tono','Tono di voce · '+esc(nm(id)),(z.tono.temi||[])[0]||nm(id),z.tono.frase,'Valutazione','#c678dd')}
-  PKI.forEach(x=>f('pack','Pack · '+esc(nm(x.id)),x.ep||x.nome,x.verd,esc(x.cls||'')+' · '+esc(x.nome||''),'#c678dd'));
-  for(const[id,a]of Object.entries((D.ads||{}).az||{})){const e=((a.meta||{}).es||[])[0]||((a.google||{}).es||[])[0];if(e&&e.t)f('pubblicita','Annuncio attivo · '+esc(nm(id)),cut(e.t,70),e.t,(e.f?esc(e.f)+' · ':'')+'dal '+dt(e.d),'#f5a524')}
-  const KW=(((D.seo2||{}).dom||{})[ME]||{}).kw||[];KW.slice().sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(k=>f('seo2','Parola che ci porta su Google','«'+k[0]+'»',fmt(k[1])+' ricerche al mese: siamo '+k[2]+'° nei risultati','Stima di terzi','#5b9cf0'));
-  const RG=((D.reput||{}).google||{});if(RG[ME]){const r=Object.keys(RG).filter(i=>RG[i].v!=null).sort((a,b)=>RG[b].v-RG[a].v);f('reputazione','Google Maps',fmt(RG[ME].v,{dec:1})+' stelle su '+RG[ME].r+' recensioni',(r.indexOf(ME)+1)+'° su '+r.length+' per voto. Primo: '+nm(r[0])+' ('+fmt(RG[r[0]].v,{dec:1})+').','Scheda Google','#f5a524')}
-  if(T.length<3)return'';const nT=pk(T.map((_,i)=>i),4),nF=pk(F.map((_,i)=>T.length+i),8-nT.length);QPOOL=T.concat(F);QSH=nT.concat(nF).sort(()=>Math.random()-.5);
-  return`<div class="qg" id="qgR">${QSH.map(i=>QPOOL[i]).join('')}</div>${QPOOL.length>8?'<p class="note">I riquadri cambiano da soli ogni 10 secondi, con dati e dettagli presi dalle sezioni interne: passa sopra con il mouse per fermarli, clicca per aprire la sezione.</p>':''}`;
-}
 function regia(){
   const s30=N.filter(n=>(F1||n.id!==ME)&&days(n.d)<=30),me=A.find(a=>a.id===ME);
   // un riquadro per metrica: posizione della nostra azienda e chi guida
@@ -571,8 +545,8 @@ function regia(){
     return`<a class="kpi" href="#gruppo"><small>${esc(m.l)} · ${r.length} divisioni</small><b>${fmt(tot,{...m,dec:m.dec&&tot<100?m.dec:0})}</b><span>${sw(r[0].id)}${esc(sn(r[0].id))} ${tot?Math.round(r[0].f[m.k][0]/tot*100):0}% del totale</span></a>`}).join('');
   const t=F1?t1:MET.map(m=>{const r=rank(m.k),i=r.findIndex(a=>a.id===ME);if(r.length<2)return'';
     return`<a class="kpi${i===0?' me':''}" href="#classifica" data-m="${m.k}"><small>${esc(m.l)}</small><b>${i<0?'—':(i+1)+'° su '+r.length}</b><span>${i<0?'nessun dato per '+esc(me.nome):fmt(r[i].f[m.k][0],m)} · primo: ${esc(r[0].nome)}</span></a>`}).join('');
-  return`${quadro()}${sala()}${posiz()}<div class="kpis"><a class="kpi me" href="#segnali"><small>Segnali 30 giorni</small><b>${s30.length}</b><span>${new Set(s30.map(n=>n.id)).size} aziende in movimento</span></a>${F1?`<a class="kpi" href="#gruppo"><small>Divisioni</small><b>${A.length}</b><span>${A.map(a=>sw(a.id)+esc(sn(a.id))).join(' · ')}</span></a>`:`<a class="kpi" href="#confronto"><small>Aziende monitorate</small><b>${A.length-1}</b><span>più ${esc(me.nome)}</span></a>`}${t}</div>
-  ${D.world?'':`<div class="card"><h3>Ultime</h3>${feed(evs().slice(0,6))}</div>`}`;
+  return`<div class="kpis"><a class="kpi me" href="#segnali"><small>Segnali 30 giorni</small><b>${s30.length}</b><span>${new Set(s30.map(n=>n.id)).size} aziende in movimento</span></a>${F1?`<a class="kpi" href="#gruppo"><small>Divisioni</small><b>${A.length}</b><span>${A.map(a=>sw(a.id)+esc(sn(a.id))).join(' · ')}</span></a>`:`<a class="kpi" href="#confronto"><small>Aziende monitorate</small><b>${A.length-1}</b><span>più ${esc(me.nome)}</span></a>`}${t}</div>
+  ${D.world?sala():`<div class="card"><h3>Ultime: notizie e OSINT</h3>${feed(evs().slice(0,8))}</div>`}${posiz()}`;
 }
 // ---- Home (pagina d'apertura): frase e numeri del gruppo, schede delle aziende, un riassunto per ogni sezione, cosa guardare, nastri in fondo.
 // Le frasi si leggono da home.json (frase, sintesi.<sezione>: testo o {t,s,u,n}); se mancano, una frase calcolata dai numeri, marcata ○ come calcolo
@@ -647,8 +621,7 @@ function home(){
   return`<div class="card hmh">${hmSay(H.frase,autoF)}</div><div class="kpis">${big.join('')}</div>
   <h2 class="pgh">${W1('Le '+A.length+' divisioni in breve','Le aziende in breve')}</h2><div class="hmdg">${divs.map(dcard).join('')}</div>
   <h2 class="pgh">Riassunto di ogni area</h2>${areas.map(([t,ss])=>`<h3 class="hma">${esc(t)}</h3><div class="hmg">${ss.map(card).join('')}</div>`).join('')}
-  <h2 class="pgh">Da guardare</h2><div class="maprow"><div class="card"><h3>Gli ultimi fatti</h3>${feed(evs().slice(0,5))}<p class="note"><a href="#${ORD.includes('cronologia')?'cronologia':'segnali'}">Tutti i fatti →</a></p></div>
-  <div class="card"><h3>Dati deboli da verificare</h3>${wk.length?`<ul class="hmw">${wk.map(w=>`<li><i class="sg s-${esc(w.s)}" title="${esc(STAT[w.s]?.[1]||'')}">${STAT[w.s]?.[0]||''}</i><b>${esc(w.t)}</b>${w.n?` <span>${esc(cut(w.n,150))}</span>`:''} ${w.u?lk(w.u,'fonte'):''}${w.h&&ORD.includes(w.h)?` <a href="#${w.h}">→ ${esc(SEC[w.h][0])}</a>`:''}</li>`).join('')}</ul>`:'<p class="note">Nessun dato segnato come stima o da verificare.</p>'}${weak.length>wk.length?`<p class="note">Altri ${weak.length-wk.length} in <a href="#fonti">Sui dati</a>.</p>`:''}</div></div>
+  <h2 class="pgh">Da verificare</h2><div class="card"><h3>Dati deboli</h3>${wk.length?`<ul class="hmw">${wk.map(w=>`<li><i class="sg s-${esc(w.s)}" title="${esc(STAT[w.s]?.[1]||'')}">${STAT[w.s]?.[0]||''}</i><b>${esc(w.t)}</b>${w.n?` <span>${esc(cut(w.n,150))}</span>`:''} ${w.u?lk(w.u,'fonte'):''}${w.h&&ORD.includes(w.h)?` <a href="#${w.h}">→ ${esc(SEC[w.h][0])}</a>`:''}</li>`).join('')}</ul>`:'<p class="note">Nessun dato segnato come stima o da verificare.</p>'}${weak.length>wk.length?`<p class="note">Altri ${weak.length-wk.length} in <a href="#fonti">Sui dati</a>.</p>`:''}${ORD.includes('regia')?`<p class="note">Gli ultimi fatti sono in <a href="#regia">${esc(SEC.regia[0])}</a>.</p>`:''}</div>
   <div class="hmtk">${ticker()}</div>`;
 }
 // Il gruppo (fase 1, per la direzione): struttura societaria, peso di ogni divisione, rapporti. La struttura sta in meta.gruppo
@@ -758,8 +731,8 @@ function gamma(){
   const uniq=G.assi.filter(([k])=>(me[k]||[])[0]===1&&cnt(k)<=3).map(x=>x[1]),miss=G.assi.filter(([k])=>(me[k]||[])[0]===0&&cnt(k)>=5).map(x=>x[1]);
   return`<div class="kpis"><div class="kpi me"><small>Offerta rara che abbiamo</small><b>${uniq.length}</b><span>${esc(uniq.join(', ')||'nessuna voce')} (al massimo 3 marchi su ${A.length})</span></div><div class="kpi"><small>Che hanno quasi tutti, noi no</small><b>${miss.length}</b><span>${esc(miss.join(', ')||'nessuna voce')}</span></div></div>
   ${(()=>{const L=A.flatMap(a=>((G.az[a.id]||{}).nuovi||[]).map(x=>({...x,id:a.id}))).sort((a,b)=>a.d<b.d?1:-1);return L.length?`<div class="card tw"><h3>Novità in gamma</h3><div class="nvg">${L.map(x=>`<div class="nv${x.id===ME?' me':''}"><div class="nh"><small>${esc(sn(x.id))} · ${esc(x.cat||'')} · ${dt(x.d)}</small><span class="np">${esc(x.prezzo||'')}</span></div><b>${lk(x.u,esc(x.nome))}</b><p>${esc(x.nota||'')}</p><em>${so(x.s)} ${lk(x.u,'pagina prodotto')}${x.su?' · '+lk(x.su,'annuncio social'):''}</em></div>`).join('')}</div><p class="note">Prodotti lanciati o rilanciati negli ultimi mesi, letti sui siti ufficiali e sui profili social dei marchi.</p></div>`:''})()}
-  <div class="card tw"><table class="mx"><thead><tr><th>Marchio</th><th>Prodotti</th>${G.assi.map(x=>`<th title="${esc(x[1])}">${esc(x[1])}</th>`).join('')}</tr></thead><tbody>${A.map(a=>{const z=G.az[a.id]||{};
-    return`<tr${a.id===ME?' class="me"':''}><td>${esc(a.nome)}${(z.marchi||[]).length>1?`<small class="sub">marchi: ${z.marchi.map(m=>lk(m[1],esc(m[0]))).join(', ')}</small>`:''}${z.top&&z.top[0]?`<small class="sub" title="${esc(z.top[0])}">${lk(z.top[1],esc(z.top[0].length>60?z.top[0].slice(0,58)+'…':z.top[0]))}</small>`:''}</td><td>${z.n?lk(z.n[1],z.n[0]):'<span class="na">—</span>'}</td>${G.assi.map(([k])=>{const x=z[k];return`<td>${x?(x[2]?`<a href="${esc(x[2])}" target="_blank" rel="noopener" title="${esc(x[1]||'')}">${ic[x[0]]}</a>`:ic[x[0]]):ic.null}</td>`}).join('')}</tr>`}).join('')}
+  <div class="card tw"><table class="mx gmx"><thead><tr><th>Marchio</th><th>Prodotti</th>${G.assi.map(x=>`<th title="${esc(x[1])}">${esc(x[1])}</th>`).join('')}</tr></thead><tbody>${A.map(a=>{const z=G.az[a.id]||{};
+    return`<tr${a.id===ME?' class="me"':''}><td>${esc(a.nome)}${z.top&&z.top[0]?`<small class="sub gmt" title="${esc(z.top[0])}">${lk(z.top[1],esc(z.top[0]))}</small>`:''}${(z.marchi||[]).length>1?`<details class="gmm"><summary>${z.marchi.length} marchi</summary><small class="sub">${z.marchi.map(m=>lk(m[1],esc(m[0]))).join(', ')}</small></details>`:''}</td><td>${z.n?lk(z.n[1],z.n[0]):'<span class="na">—</span>'}</td>${G.assi.map(([k])=>{const x=z[k];return`<td>${x?(x[2]?`<a href="${esc(x[2])}" target="_blank" rel="noopener" title="${esc(x[1]||'')}">${ic[x[0]]}</a>`:ic[x[0]]):ic.null}</td>`}).join('')}</tr>`}).join('')}
     <tr><td><b>Quanti lo hanno</b></td><td></td>${G.assi.map(([k])=>`<td>${cnt(k)}</td>`).join('')}</tr></tbody></table><p class="note">${so(G)} ${esc(G.n||'')}</p></div>
   <div class="maprow"><div class="card"><h3>Quanti marchi offrono ogni voce</h3>${bars(G.assi.map(([k,l])=>[(me[k]||[])[0]===1?ME:k,cnt(k),l]).sort((a,b)=>b[1]-a[1]),v=>v+' su '+A.length)}<p class="note">Nel nostro colore le voci che ${esc(sn(ME))} ha. In alto l'offerta che hanno tutti, in basso quella rara.</p></div>
   <div class="card"><h3>Prodotti in catalogo</h3>${bars(A.filter(a=>(G.az[a.id]||{}).n).map(a=>[a.id,G.az[a.id].n[0],sn(a.id)]).sort((a,b)=>b[1]-a[1]))}<p class="note">Referenze contate sui siti ufficiali di tutti i marchi del gruppo.</p></div></div>
@@ -870,15 +843,28 @@ function press(){if(!D.gamma)return[];const k=vx('rev')?'rev':MET[0].k,f=(vx(k)|
 // proiezione Natural Earth, la stessa di data/world.json (scala 183,16, centro 500,297,2)
 const pj=(lon,lat)=>{const l=lon*Math.PI/180,p=lat*Math.PI/180,p2=p*p,p4=p2*p2;return[500+183.16*l*(.8707-.131979*p2+p4*(-.013791+p4*(.003971*p2-.001529*p4))),297.2-183.16*p*(1.007226+p2*(.015085+p4*(-.044475+.028874*p2-.005916*p4)))]};
 const evs=id=>[...N.filter(n=>!id||n.id===id),...OI.filter(o=>!id||o.id===id).map(o=>({...o,s:OC[o.c]||o.c}))].sort((a,b)=>new Date(b.d)-new Date(a.d));
-const zseg=(k,d='area')=>`<div class="seg" role="group">${[['area','Area'],['europa','Europa'],['mondo','Mondo']].map(([z,l])=>`<button data-st="${k}:${z}" aria-pressed="${(ST[k]||d)===z}">${l}</button>`).join('')}</div>`;
+// portata delle mappe: locale, nazionale o mondiale. profilo.portata, altrimenti dai dati: almeno 5 paesi serviti o sedi in più paesi = mondiale;
+// tutte le sedi (nostre e dei concorrenti) in un paese = nazionale, e locale se stanno tutte entro 300 km. Una mappa del mondo non serve a un'azienda locale
+let PORT_;const portata=()=>PORT_||(PORT_=(()=>{const p=String(PRF.portata||'').toLowerCase();if(['locale','nazionale','mondiale'].includes(p))return p;
+  const c=(vx('cty')||[,,()=>null])[2](ME);if(c!=null&&c>=5)return'mondiale';const S=SD_.filter(s=>s.lat!=null);if(!S.length)return'mondiale';
+  if(new Set(S.map(s=>s.paese||'IT')).size>1)return'mondiale';const R=Math.PI/180,km=(a,b)=>6371*2*Math.asin(Math.sqrt(Math.sin((b.lat-a.lat)*R/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin((b.lon-a.lon)*R/2)**2));
+  let d=0;S.forEach(a=>S.forEach(b=>{d=Math.max(d,km(a,b))}));return d<=300?'locale':'nazionale'})());
+// il nostro paese sulla mappa del mondo: codice dalle sedi, riquadro dal suo contorno (isole vicine comprese, territori lontani esclusi)
+const paeseC=()=>(hq(ME)||SD_.find(s=>s.paese)||{}).paese||(D.export||{}).rp||'IT';
+function paeseB(){const c=((D.world||{}).c||[]).find(x=>x.a===paeseC());if(!c)return null;const rs=c.d.split('M').filter(Boolean).map(r=>{const q=r.replace(/Z/g,'').split('L').map(p=>p.split(',').map(Number)),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]});
+  const big=rs.reduce((a,b)=>(b[2]-b[0])*(b[3]-b[1])>(a[2]-a[0])*(a[3]-a[1])?b:a),w=big[2]-big[0],h=big[3]-big[1],near=rs.filter(r=>r[2]>=big[0]-w*.5&&r[0]<=big[2]+w*.5&&r[3]>=big[1]-h*.5&&r[1]<=big[3]+h*.5);
+  return[Math.min(...near.map(r=>r[0])),Math.min(...near.map(r=>r[1])),Math.max(...near.map(r=>r[2])),Math.max(...near.map(r=>r[3]))]}
+const ZOPT=()=>{const p=portata();let n='Paese';try{n=new Intl.DisplayNames(['it'],{type:'region'}).of(paeseC())||n}catch(e){}return p==='locale'?[['area','Zona']]:p==='nazionale'?[['area','Zona'],['paese',n]]:[['area','Area'],['europa','Europa'],['mondo','Mondo']]};
+const zdef=z=>{const o=ZOPT().map(x=>x[0]);return o.includes(z)?z:o[o.length-1]}; // uno zoom che non vale per la portata diventa il più largo ammesso
+const zseg=(k,d='area')=>{const O=ZOPT();return O.length<2?'':`<div class="seg" role="group">${O.map(([z,l])=>`<button data-st="${k}:${z}" aria-pressed="${zdef(ST[k]||d)===z}">${esc(l)}</button>`).join('')}</div>`};
 // mappa del mondo a strati: L = {sedi, export, osint}; z = area | europa | mondo
 let WMVB=null;
 function wmap(L,z,oi=OI){
   const W=D.world;if(!W)return'';const E=D.export,C=Object.fromEntries(W.c.map(c=>[c.a,c])),rp=(E&&E.rp)||'IT',h=hq(ME),H0=h?pj(h.lon,h.lat):C[rp]?[C[rp].x,C[rp].y]:null;
   const pts=[...(L.sedi?SD_:[]),...(L.osint?oi:[])].filter(p=>p.lat!=null).map(p=>pj(p.lon,p.lat));
   let vb=[0,0,W.W,W.H];
-  if(z!=='mondo'){const b=z==='europa'||!pts.length?[...pj(-12,62),...pj(38,34)]:[Math.min(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1]))];
-    let w=Math.max(b[2]-b[0],20)*1.3,hh=Math.max(b[3]-b[1],10)*1.3;if(w/hh>W.W/W.H)hh=w*W.H/W.W;else w=hh*W.W/W.H;vb=[(b[0]+b[2]-w)/2,(b[1]+b[3]-hh)/2,w,hh]}
+  if(z!=='mondo'){const pb=z==='paese'&&paeseB(),b=pb?pb:z==='europa'||!pts.length?[...pj(-12,62),...pj(38,34)]:[Math.min(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1]))];
+    const mn=portata()==='locale'?6:20;let w=Math.max(b[2]-b[0],mn)*1.3,hh=Math.max(b[3]-b[1],mn/2)*1.3;if(w/hh>W.W/W.H)hh=w*W.H/W.W;else w=hh*W.W/W.H;vb=[(b[0]+b[2]-w)/2,(b[1]+b[3]-hh)/2,w,hh]}
   WMVB=vb;const k=vb[2]/W.W,f1=n=>n.toFixed(1);let fill={},arcs='';
   if(L.export&&E&&H0){const y1=String(E.anni.at(-1)),y0=String(E.anni.at(-2)),d=E.dest.filter(x=>C[x.p]&&x.v[y1]),mx=Math.max(...d.map(x=>x.v[y1]),1);
     d.forEach(x=>fill[x.p]=x.v[y1]/mx);
@@ -900,7 +886,7 @@ function focus(id){
 /*__SEZIONI_JS__*/
 function sala(){
   if(!D.world)return'';const L=ST.L;
-  return`<div class="rgx"><div class="card"><h3>Sala operativa</h3><div class="ctl"><div class="chips">${[['sedi','Sedi',D.sedi],['export','Export',D.export],['osint','OSINT',O]].filter(x=>x[2]).map(([k,l])=>`<button data-ly="${k}" aria-pressed="${!!L[k]}">${l}</button>`).join('')}</div>${zseg('z','europa')}</div>${wmap(L,ST.z||'europa')}</div>
+  return`<div class="rgx"><div class="card"><h3>Sala operativa</h3><div class="ctl"><div class="chips">${[['sedi','Sedi',D.sedi],['export','Export',D.export],['osint','OSINT',O]].filter(x=>x[2]).map(([k,l])=>`<button data-ly="${k}" aria-pressed="${!!L[k]}">${l}</button>`).join('')}</div>${zseg('z','europa')}</div>${wmap(L,zdef(ST.z||'europa'))}</div>
   <div class="card">${ST.foc?focus(ST.foc):`<h3>Ultime: notizie e OSINT</h3>${feed(evs().slice(0,7))}<p class="note">Tocca un punto della mappa per la scheda dell'azienda.</p>`}</div></div>`;
 }
 function rete(){
@@ -1003,7 +989,7 @@ function osint(){
   return`<div class="qg sm">${O.cat.map(([x,l])=>`<a href="#osint" data-tg="oc:${x}" style="--qc:${CC(x)}"${c===x?' aria-current="true"':''}><small>${esc(l)}</small><b>${k(x).length}</b><span>${(n=>n?n+(n>1?' aziende':' azienda'):'nessuna voce trovata')(new Set(k(x).map(o=>o.id)).size)}</span></a>`).join('')}</div>
   <div class="card tw"><h3>Chi si muove e dove</h3><table class="mx vm"><thead><tr><th>Azienda</th>${cats.map(([,l])=>`<th>${esc(l)}</th>`).join('')}<th>Totale</th></tr></thead><tbody>${A.map(a=>{const r=cats.map(([x])=>k(x).filter(o=>o.id===a.id).length);
     return`<tr${a.id===ME?' class="me"':''}><td><button class="lnk" data-tg="oid:${a.id}" aria-pressed="${f===a.id}">${esc(a.nome)}</button></td>${r.map((v,i)=>`<td${v?` style="background:color-mix(in srgb,${CC(cats[i][0])} ${Math.round(15+55*v/mx)}%,transparent)"`:''}>${v||''}</td>`).join('')}<td>${r.reduce((s,v)=>s+v,0)}</td></tr>`}).join('')}</tbody></table><p class="note">Tocca un'azienda o un riquadro per filtrare mappa ed elenco.</p></div>
-  ${D.world?`<div class="card">${zseg('oz')}${wmap({osint:1},ST.oz||'area',it)}</div>`:''}
+  ${D.world?`<div class="card">${zseg('oz')}${wmap({osint:1},zdef(ST.oz||'area'),it)}</div>`:''}
   <div class="card tw"><h3>${it.length} segnali${c?' · '+esc(OC[c]):''}${f?' · '+esc(nm(f)):''}${c||f?' <button class="lnk" data-st="oc:;oid:" style="color:var(--ac)">togli i filtri</button>':''}</h3><table><thead><tr><th>Data</th><th>Azienda</th><th style="text-align:left">Tipo</th><th style="text-align:left">Cosa</th><th style="text-align:left">Dove</th></tr></thead><tbody>${it.map(o=>`<tr${o.id===ME?' class="me"':''}><td>${dt(o.d)}</td><td>${esc(nm(o.id))}</td><td style="text-align:left"><span style="color:${CC(o.c)}">◆</span> ${esc(OC[o.c]||o.c)}</td><td style="text-align:left;white-space:normal;min-width:260px">${lk(o.u,esc(o.t))}${so(o)}<small class="sub">${esc([o.n,o.f].filter(Boolean).join(' · '))}</small></td><td style="text-align:left">${esc(o.luogo||'')}</td></tr>`).join('')}</tbody></table><p class="note">${esc(O.n||'')} Una voce = una pagina pubblica vista, con il link. Niente nomi di persone.</p></div>`;
 }
 
@@ -1465,16 +1451,11 @@ function rkView(k,X,kind){
   const cl=(X.cliente||{}).testo;
   return`<div class="kpis">${kp}</div>${cl?`<div class="card mine"><p class="btq">${esc(cl)}</p></div>`:''}${scale}${tab}<div class="card"><h3>Le schede</h3>${sseg(k+'L',[['s','Essenziale'],['v','Con i voti'],['c','Completa']],'s')}<div class="lgg2">${R.map(tile).join('')}</div><p class="note">Clic su una scheda per aprirla. ${esc(X.n||'')}</p></div>${VAL}`;
 }
-// Home che ruota: 8 riquadri visibili, ogni 15 s ne cambiano 4; ferma con il mouse sopra, scheda nascosta o movimento ridotto
-let QPOOL=[],QSH=[];
-setInterval(()=>{const g=document.getElementById('qgR');if(!g||QPOOL.length<=QSH.length||document.hidden||g.matches(':hover')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const free=QPOOL.map((_,i)=>i).filter(i=>!QSH.includes(i)).sort(()=>Math.random()-.5),pos=QSH.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.min(4,free.length));
-  pos.forEach((p,j)=>{QSH[p]=free[j];const t=document.createElement('template');t.innerHTML=QPOOL[free[j]];const a=t.content.firstElementChild;a.classList.add('nw');g.children[p].replaceWith(a)})},10000);
 function show(){
   const id=ORD.includes(location.hash.slice(1))?location.hash.slice(1):ORD[0],ar=NAVA.find(a=>a[2].includes(id)),i=ORD.indexOf(id),n=ar[2].indexOf(id)+1;
   areas.innerHTML=NAVA.map(a=>`<a href="#${a[2][0]}"${a===ar?' aria-current="page"':''}>${esc(a[1])}</a>`).join('');
   secs.innerHTML=ar[2].map(s=>`<a href="#${s}"${s===id?' aria-current="page"':''}>${esc(SEC[s][0])}</a>`).join('');
-  main.innerHTML=`<section id="${id}"><div class="sh"><i>${String(n).padStart(2,'0')}</i><h2>${esc(SEC[id][0])}</h2></div><p class="lead">${esc(SEC[id][2])}</p>${DSC_S.includes(id)?DSC:''}${STL(SEC[id][3])}${SEC[id][1]()}</section>`;
+  main.innerHTML=`<section id="${id}"><div class="sh"><i>${String(n).padStart(2,'0')}</i><h2>${esc(SEC[id][0])}</h2></div><p class="lead">${esc(SEC[id][2])}</p>${spath(id)}${DSC_S.includes(id)?DSC:''}${STL(SEC[id][3])}${SEC[id][1]()}</section>`;
   const pg=(x,n)=>{const q=NAVA.find(a=>a[2].includes(x));return`<a href="#${x}" class="pg${n?'n':'p'}"><small>${n?'Successiva':'← Precedente'} · ${esc(q?q[1]:'')}${n?' →':''}</small><b>${esc(SEC[x][0])}</b></a>`};
   pager.innerHTML=(i>0?pg(ORD[i-1]):'<span></span>')+'<span class="pgk">← → sfogliano le pagine<br>/ per cercare</span>'+(i<ORD.length-1?pg(ORD[i+1],1):'<span></span>');
 }

@@ -107,7 +107,7 @@ body:has(.pcmd) *:has(.pcmd){transform:none!important;filter:none!important;anim
 .pbd.p3d{background:transparent}.p3{position:absolute;inset:0}.p3 canvas{display:block;width:100%;height:100%;cursor:grab}.pbd.p3d .pst,.pbd.p3d .pp{display:none}.pbd.p3d .pb{transition:none}
 .pbd.plastico,.pbd.campus.p3d{aspect-ratio:16/10}.pcmap .pbd.plastico,.pcmap .pbd.campus.p3d{inset:0;width:auto;transform:none;aspect-ratio:auto;left:0;top:0}
 .pcsc{animation:pcin .6s cubic-bezier(.2,.8,.2,1)}@keyframes pcin{from{opacity:0;transform:translateY(8px)}}
-.pcgo{white-space:nowrap;font-weight:600;color:var(--met)!important;text-decoration:none}
+.pcgo{white-space:nowrap;font-weight:650;font-size:13px;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--bg)!important;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}.pcgo:hover{filter:brightness(1.15)}
 .pcgiro{display:flex;align-items:center;gap:6px}.pcgiro button{width:28px;height:26px;border-radius:7px;border:1px solid rgba(36,38,42,.18);background:transparent;color:inherit;font:600 12px var(--mo);cursor:pointer}.pcgiro button:hover{background:rgba(36,38,42,.06)}
 .pcprog{flex:1;height:4px;border-radius:2px;background:rgba(36,38,42,.1);overflow:hidden}.pcprog i{display:block;height:100%;width:0;background:var(--me);animation:pcpr linear forwards}.pcprog i.ferma{animation:none;width:100%;opacity:.35}@keyframes pcpr{to{width:100%}}
 .pcnastri{position:absolute;left:30px;right:30px;bottom:44px;z-index:5;display:flex;flex-direction:column;gap:6px}.pcnastri:empty{display:none}
@@ -128,7 +128,7 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 .pcw.cz{display:none}.pchd{cursor:pointer;user-select:none}.pchd:hover{opacity:.75}.pccard.cz>:not(.pchd){display:none}
 .pcside .psim>h3{display:block;font:500 10px/1.2 var(--mo);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 8px;padding:0;background:none;border:0}
 /* l'infografica proiettata nella home */
-.pcslide{z-index:5;position:absolute;right:30px;top:44px;bottom:var(--nb,112px);width:min(54vw,920px);display:flex;flex-direction:column;gap:10px;padding:18px 20px 14px;overflow:hidden}
+.pcslide{z-index:5;position:absolute;right:30px;top:60px;bottom:var(--nb,112px);width:min(54vw,920px);display:flex;flex-direction:column;gap:10px;padding:18px 20px 14px;overflow:hidden}
 .pcslide.nuova{animation:pcflip .9s cubic-bezier(.2,.8,.2,1)}@keyframes pcflip{from{opacity:0;transform:perspective(1600px) rotateY(-16deg) translateX(80px) scale(.96)}}
 .pcslide header h2{margin:6px 0 2px;font-size:24px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}.pcslide header p{margin:0;color:var(--mu);font-size:13.5px}
 .pcsb{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}.pcsb>.card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important}
@@ -142,6 +142,9 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 @media(max-width:620px){.pbd.azienda,.pbd.sede{aspect-ratio:1/1}}
 .pcmap .pbd.azienda,.pcmap .pbd.sede{aspect-ratio:auto}
 @media(max-width:620px){.pbd .p3lab.az,.pbd .p3lab.az.on{transform:translate(-50%,-100%) scale(.78);padding:4px 7px}.pbd .p3lab.az small{display:none}}
+.pcact{display:inline-flex;gap:12px;align-items:center}
+.pclink{font:inherit;font-size:12px;border:1px solid var(--ln);border-radius:999px;padding:2px 10px;background:transparent;color:inherit;cursor:pointer;opacity:.75}.pclink:hover{opacity:1}
+.ptv.ptvq,.ptv.ptvq *{cursor:none!important}.ptv .pclink{display:none}
 /* spazio per i nastri in basso: cresce col loro numero (32px l'uno + 6 di distacco), così slide, card e plastico non finiscono sotto */
 .pcmd{--nb:88px}.pcmd:has(.pcnastri>:nth-child(2)){--nb:126px}.pcmd:has(.pcnastri>:nth-child(3)){--nb:164px}.pcmd:has(.pcnastri>:nth-child(4)){--nb:202px}.pcmd:not(:has(.pcnastri>*)){--nb:44px}
 .pcmd .pcside{bottom:var(--nb)}
@@ -162,6 +165,26 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 .pcmd .pcnastri{order:4;position:relative;left:auto;right:auto;bottom:auto;flex:none}
 }
 @media (max-width:899px){.pcmd .hvwho span{white-space:normal;text-align:center}.pcmd .pcch:not(.on) span{visibility:hidden}.pcmd .pcsb{overflow-x:hidden}}
+
+/* menu della cornice: aree come pulsanti, «Tutte le sezioni» e «Solo 3D» ben visibili */
+.pcframe .tr{align-items:center;gap:6px;padding:8px 10px}
+.pcframe .tr a.pcnv,.pcframe .pcmn,.pcframe .pcmin{font:600 10.5px/1 var(--mo);letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1px solid rgba(36,38,42,.16);background:var(--gl);color:var(--ink);cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pcframe .tr a.pcnv:hover{color:var(--ink);border-color:var(--ink)}.pcframe .tr a.pcnv.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pcframe .pcmn{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pcframe .pcmin[aria-pressed=true]{background:var(--me);color:#fff;border-color:var(--me)}
+@media (max-width:1399px){.pcframe .tr a.pcnv{display:none}}
+/* zoom del 3D */
+.p3zm{position:absolute;z-index:6;right:10px;bottom:10px;display:flex;gap:6px}
+@media (min-width:900px){.pcmd .p3zm{right:auto;left:30px;bottom:calc(var(--nb,112px) + 14px)}}@media (max-width:899px){.pcframe .pcmin{display:none}}
+.p3zm button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(36,38,42,.16);background:var(--gl);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.p3zm button:hover{border-color:var(--ink)}
+/* schede nascoste: resta la barra in alto per riaprirle e guidare il giro */
+.pcmd :is(.pcslide,.pcside,.pcttl){transition:opacity .35s,transform .35s,visibility .35s}
+.pcmd.pmin :is(.pcslide,.pcside,.pcttl){opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none}
+.pcmbar{position:absolute;z-index:6;top:52px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:var(--gl);border:1px solid rgba(36,38,42,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.15);max-width:calc(100% - 60px)}
+.pcmbar button{border:1px solid rgba(36,38,42,.16);background:transparent;color:var(--ink);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}.pcmbar button:first-child{background:var(--ink);color:var(--bg);font-weight:600}
+.pcmbar span{padding:0 8px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-tema=scuro] .pcframe .tr a.pcnv,html[data-tema=scuro] .p3zm button,html[data-tema=scuro] .pcmbar button{border-color:rgba(255,255,255,.18)}
 .pcpov{display:flex;align-items:center;gap:8px;font:500 10.5px/1.2 var(--mo);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.pcpov select{flex:1;min-width:0;font:600 13px ui-sans-serif,-apple-system,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);background:rgba(255,255,255,.7);border:1px solid rgba(36,38,42,.18);border-radius:8px;padding:6px 8px}html[data-tema=scuro] .pcpov select{background:rgba(255,255,255,.06)}
 /* sul touch non c'è il passaggio del mouse: la legenda si legge intera */
 @media (hover:none),(max-width:899px){.pcmd .pleg{max-height:none}}
+@media (max-width:899px){.pcmd .pcslide.nuova{animation:none}}

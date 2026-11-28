@@ -80,7 +80,7 @@
    ]
   },
   "colore": "#E63383",
-  "tipo": "energia"
+  "tipo": "carburanti"
  },
  {
   "id": "auto",
@@ -156,7 +156,7 @@
    ]
   },
   "colore": "#FF6C28",
-  "tipo": "rete"
+  "tipo": "concessionaria"
  },
  {
   "id": "rent",
@@ -226,6 +226,6 @@
    ]
   },
   "colore": "#4C95D0",
-  "tipo": "rete"
+  "tipo": "noleggio"
  }
 ]

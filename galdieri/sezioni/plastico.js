@@ -153,14 +153,41 @@ function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,cols=Math.min(3,n),row
     else if(K==='energia'){for(let r=0;r<2;r++)for(let k=0;k<nm;k++){const p=box(G,3,.15,2,M(0x2b4a7a,{roughness:.25,metalness:.4}),-17+k*3.4,1.4,-12+r*3.4);p.rotation.x=-.5;cyl(G,.1,1.4,steel,-17+k*3.4,0,-12+r*3.4,6)}
       for(let k=0;k<3;k++){const x=2+k*7,z=-10+k%2*3;cyl(G,.35,14,M(0xf3f3f0),x,0,z,12,.2);const hb=new T.Group();hb.position.set(x,14,z+.6);G.add(hb);for(let b=0;b<3;b++){const bl=new T.Mesh(new T.BoxGeometry(.4,6,.15),M(0xffffff));bl.position.y=3;const a=new T.Group();a.rotation.z=b*Math.PI*2/3;a.add(bl);hb.add(a)}ball(hb,.5,acM,0,0,0);P3.fx.push(t=>{hb.rotation.z=t/700+k})}
       box(G,10,5,8,cream,-10,0,1);cyl(G,1,9,cut,-6,0,0,16);box(G,10.2,.5,8.2,acM,-10,5,1);crowd(np,-16,16,4,8)}
+    else if(K==='concessionaria'||K==='carburanti'||K==='noleggio'){// mobilità: auto in miniatura (carrozzeria, abitacolo in vetro, quattro ruote)
+      const CC=[0xf2f2f0,0x2b2e35,0xb8bec6,0x9c2b2b,0x2d5d9a,0x6b6f76],car=(x,z,c,ry=0)=>{const q=new T.Group();box(q,3.6,.9,1.8,M(c,{roughness:.5,metalness:.05}),0,.45,0);box(q,2,.75,1.6,M(0x5d7487,{roughness:.15,metalness:.1}),-.2,1.35,0);
+        [[-1.15,-.9],[1.15,-.9],[-1.15,.9],[1.15,.9]].forEach(([a,b])=>{const w=cyl(q,.42,.3,dark,a,0,b,12);w.rotation.x=Math.PI/2;w.position.y=.42});q.position.set(x,0,z);q.rotation.y=ry;G.add(q);return q};
+      const lines=(x0,x1,z,n)=>{for(let k=0;k<=n;k++)box(G,.15,.03,4.4,M(0xf4f1ea),x0+k*(x1-x0)/n,.22,z)};box(G,PW-3,.06,PD-9,M(0x8a8d93,{roughness:.95}),0,.2,-2);
+      if(K==='concessionaria'){// showroom in vetro con le auto esposte, piazzale con le auto in vendita, officina
+        box(G,18,.3,11,floorM,-10,.26,-9);box(G,18,6,.3,cream,-10,0,-14.4);box(G,.3,6,11,cream,-18.9,0,-9);box(G,17.6,5.6,.15,glass,-10,.3,-3.6);box(G,.15,5.6,10.6,glass,-1.1,.3,-9);
+        box(G,18.6,.8,11.6,acM,-10,6,-9);box(G,8,1,.2,glow,-10,6.9,-3.3);for(let k=0;k<3;k++)car(-15+k*5,-9+(k%2)*2,CC[k+2],.3);
+        const nc=cl(pl.gam,6,18,12),cols=6;for(let k=0;k<nc;k++){const r=Math.floor(k/cols),c=k%cols;car(2.8+c*2.75,-12+r*5,CC[k%CC.length],Math.PI/2)}lines(1.4,18,-12,cols);lines(1.4,18,-7,cols);
+        for(let k=0;k<6;k++){const f=box(G,.08,4,.08,steel,2+k*3.2,0,3.2);box(G,1,.6,.05,acM,2.4+k*3.2,3.4,3.2)}
+        box(G,9,4.5,6,cream,-12,0,4);box(G,4.4,3.4,.2,dark,-12,0,7.05);box(G,9.2,.5,6.2,acM,-12,4.5,4);const lf=car(-12,4.6,CC[1]);P3.fx.push(t=>{lf.position.y=.8+.8*Math.sin(t/1200)});
+        crowd(Math.min(np,9),-17,-3,-12,-5)}
+      else if(K==='carburanti'){// pensilina con le colonnine, auto al rifornimento, negozio, totem dei prezzi
+        const npump=cl(pl.pv,2,5,4),cw=npump*5.2+2;for(let k=0;k<4;k++)box(G,.6,5.6,.6,steel,-3-cw/2+1+(k%2)*(cw-2),0,-9+(k>1?7:0));
+        box(G,cw+2,.9,10,cream,-3,5.6,-5.5);box(G,cw+2.2,.45,10.2,acM,-3,6.1,-5.5);box(G,cw+2.25,.25,10.25,glow,-3,5.6,-5.5);
+        for(let k=0;k<npump;k++){const x=-3-cw/2+3.6+k*5.2;box(G,1.4,.3,3.2,cut,x,.2,-5.5);box(G,.9,2,.7,M(0xf6f4ef),x,.5,-5.5);box(G,.7,.5,.05,glow,x,1.9,-5.14);if(k%2===0)car(x+2.6,-5.5,CC[(k+1)%CC.length],Math.PI/2)}
+        box(G,10,4.6,7,cream,13,0,-10);box(G,9.6,3,.15,glass,13,.3,-6.45);box(G,10.2,.6,7.2,acM,13,4.6,-10);box(G,4,.8,.2,glow,13,5.3,-6.4);
+        box(G,1.6,9,.6,dark,-18,0,3);box(G,2.4,2.2,.7,acM,-18,9,3);for(let r=0;r<3;r++)box(G,1.2,.7,.08,glow,-18,2.6+r*1.8,3.34);
+        const mv=car(0,0,CC[4],0);P3.fx.push(t=>{const u=(t/1000*4)%60;if(u<20){mv.position.set(-20+u*1.15,0,9.5);mv.rotation.y=0}else if(u<30){mv.position.set(3,0,9.5-(u-20)*1.2);mv.rotation.y=Math.PI/2}else if(u<40){mv.position.set(3,0,-2.5+(u-30)*1.2);mv.rotation.y=-Math.PI/2}else{mv.position.set(3+(u-40)*.9,0,9.5);mv.rotation.y=0}});
+        crowd(Math.min(np,6),6,18,-5,-2)}
+      else{// noleggio: ufficio con insegna, flotta tutta dello stesso colore nel parcheggio, banco chiavi, auto che escono e rientrano
+        box(G,14,6,9,cream,-12,0,-10);box(G,13.6,3.4,.15,glass,-12,.3,-5.45);box(G,14.2,.6,9.2,acM,-12,6,-10);box(G,9,1.6,.3,acM,-12,6.6,-5.3);box(G,8,1,.2,glow,-12,6.8,-5.1);
+        box(G,5,1.2,1.4,wood,-12,.3,-7.6);for(let k=0;k<5;k++)box(G,.3,.4,.05,M(0x222222,{emissive:ac,emissiveIntensity:1}),-13.6+k*.8,1.9,-8.4);
+        const nf=cl(pl.sedi&&pl.sedi/4,8,24,14),cols=8,fleet=M(0xf3f3f1,{roughness:.3,metalness:.3});for(let k=0;k<nf;k++){const r=Math.floor(k/cols),c=k%cols,q=car(-1+c*2.5,-12+r*5,0xf3f3f1,Math.PI/2);box(q,.1,.5,1.6,acM,1.82,.3,0)}
+        lines(-2.3,18.7,-12,cols);lines(-2.3,18.7,-7,cols);lines(-2.3,18.7,-2,cols);
+        const out=[car(0,0,0xf3f3f1),car(0,0,0xf3f3f1)];out.forEach(q=>box(q,.1,.5,1.6,acM,1.82,.3,0));P3.fx.push(t=>out.forEach((q,j)=>{const u=((t/1000*3.4+j*24)%48);q.position.set(-20+u*.85,0,j?8.4:10.6);q.rotation.y=j?Math.PI:0;if(j)q.position.x=20-u*.85}));
+        crowd(Math.min(np,6),-17,-7,-4,2)}
+      for(let k=0;k<3;k++)tree(G,-18+k*18,13.5-4.6,.7)}
     else{// fabbrica: capannone in sezione, linea con macchine, robot, nastro, magazzino
       box(G,26,.2,16,floorM,-4,0,-5);box(G,26,7,.4,cream,-4,0,-13);box(G,.4,7,16,cream,-17,0,-5);box(G,26,1,.4,cut,-4,0,3);for(let k=0;k<4;k++)box(G,.4,.4,16,cut,-14+k*7,7,-5);
       belt(-6,-4,18,6,k=>box(G,1,.8,1,M(0xc79a5b),0,1.45,-4));for(let k=0;k<nm;k++){const x=-14+k*(20/nm);box(G,2.6,2.6,2.4,cream,x,0,-8.5);box(G,2.7,.5,2.5,acM,x,2.6,-8.5);box(G,1,.6,.1,glow,x,1.6,-7.25)}
       const rb=new T.Group();rb.position.set(6,0,-1);G.add(rb);cyl(rb,.9,.8,acM,0,0,0);const ar=new T.Group();ar.position.y=.8;rb.add(ar);box(ar,.6,3,.6,steel,0,0,0);const fa=new T.Group();fa.position.y=3;ar.add(fa);box(fa,3,.5,.5,steel,1.3,-.25,0);
       P3.fx.push(t=>{ar.rotation.y=Math.sin(t/900)*1.3;fa.rotation.z=Math.sin(t/600)*.35});box(G,10,5,10,cream,14,0,-7);box(G,10.2,.5,10.2,acM,14,5,-7);box(G,4,3.4,.2,dark,14,0,-1.9);
       for(let k=0;k<3;k++)box(G,1.6,1.2,1.6,M(0xc79a5b),10+k*2.4,0,2);crowd(np,-16,8,-11,1)}
-    if(K!=='rete')P3.fx.push(t=>pp.forEach((q,j)=>{q.position.y=Math.abs(Math.sin(t/300+j))*.18;q.rotation.y=Math.sin(t/2200+j)}));
+    if(!['rete','concessionaria','carburanti','noleggio'].includes(K))P3.fx.push(t=>pp.forEach((q,j)=>{q.position.y=Math.abs(Math.sin(t/300+j))*.18;q.rotation.y=Math.sin(t/2200+j)}));
     P3.az3.push({x:cx,z:cz-PD/2+4,l:pl.nome,s:pl.s,c:'#'+ac.getHexString()})});
-  P3.camGoal={r:Math.max(160,Math.max(BW,BD*1.5)*(n>3?2.7:2.05)),el:.8};P3.tgGoal=new T.Vector3(0,3,2);P3.fx.push(t=>{if(!P3.user)P3.az=.55+.3*Math.sin(t/15000)})}
+  P3.camGoal={r:Math.max(160,Math.max(BW,BD*1.5)*(n>2?2.6:2.05)),el:.8};P3.tgGoal=new T.Vector3(0,3,2);P3.fx.push(t=>{if(!P3.user)P3.az=.55+.3*Math.sin(t/15000)})}
 function p3azSet(S,host){host.querySelectorAll('.p3lab').forEach(e=>e.remove());P3.labs=(P3.az3||[]).map(r=>{const e=document.createElement('div');e.className='p3lab on az';e.style.setProperty('--c',r.c);
   e.innerHTML='<i></i><span>'+esc(r.l)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span>';host.append(e);return[e,r.x,13,r.z]})}

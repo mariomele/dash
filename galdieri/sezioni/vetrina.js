@@ -142,13 +142,13 @@ function hvRooms(){const R=[];ORD.filter(x=>!['partita','home','fonti'].includes
 
 // la nostra azienda in 3D (tabellone «azienda»): il tipo di attività sceglie l'allestimento del lotto.
 // Ordine: aziende[].tipo, poi profilo.scena (solo per noi), poi parole chiave in settore e archetipo del profilo; altrimenti fabbrica.
-const HVTIPI=['fabbrica','alimentare','vino','rete','digitale','turismo','energia'],
-  HVKIT=[[/vin[oi]|cantin|agro|oleific|olio/i,'vino'],[/aliment|gdo|bevand|food|dolci|pasta/i,'alimentare'],[/turism|ospital|hotel|ristor|resort/i,'turismo'],[/energ|utility|regolat|rinnovabil/i,'energia'],
+const HVTIPI=['fabbrica','alimentare','vino','rete','digitale','turismo','energia','concessionaria','carburanti','noleggio'],
+  HVKIT=[[/vin[oi]|cantin|agro|oleific|olio/i,'vino'],[/aliment|gdo|bevand|food|dolci|pasta/i,'alimentare'],[/turism|ospital|hotel|ristor|resort/i,'turismo'],[/carburant|benzin|stazion[ei] di servizio|rete carburanti|petrol/i,'carburanti'],[/noleggi|rent\b|car sharing/i,'noleggio'],[/concessionari|dealer|autosalon/i,'concessionaria'],[/energ|utility|regolat|rinnovabil/i,'energia'],
     [/retail|caten|negoz|automotive|mobilit|punti vendita|concession|franchis/i,'rete'],[/software|saas|digital|e-commerce|d2c|servizi b2b|consulen|agenzi/i,'digitale']];
 function hvTipo(a){const t=(a.tipo||(a.id===ME?PRF.scena:'')||'').toLowerCase();if(HVTIPI.includes(t))return t;
   const s=[t,a.settore,a.descr,a.id===ME||F1?PRF.archetipo:''].filter(Boolean).join(' '),k=HVKIT.find(r=>r[0].test(s));return k?k[1]:'fabbrica'}
 function hvScena(){let L=F1?A.filter(a=>a.gruppo==='noi'):A.filter(a=>a.id===ME);if(!L.length)L=A.slice(0,1);
   const g=(k,id)=>{const x=vx(k),v=x&&x[2](id);return typeof v==='number'&&isFinite(v)?v:null};
-  return L.slice(0,6).map((a,i)=>{const emp=g('emp',a.id),cty=g('cty',a.id),gam=g('gam',a.id),sedi=g('sedi',a.id),k=hvTipo(a);
-    const s=[emp!=null&&fmt(emp)+' dipendenti',k==='rete'&&sedi!=null&&fmt(sedi)+' sedi',gam!=null&&k!=='rete'&&fmt(gam)+' prodotti',cty!=null&&fmt(cty)+' paesi'].filter(Boolean).slice(0,2).join(' · ');
-    return{id:a.id,nome:sn(a.id),k,emp,cty,gam,sedi,s,me:a.id===ME,c:a.id===ME?'var(--me)':PAL[(i+1)%PAL.length]}})}
+  return L.slice(0,6).map((a,i)=>{const emp=g('emp',a.id),cty=g('cty',a.id),gam=g('gam',a.id),sedi=g('sedi',a.id),pv=g('pv',a.id),k=hvTipo(a),MOB=['concessionaria','carburanti','noleggio'].includes(k),pt=pv??sedi;
+    const s=[emp!=null&&fmt(emp)+' dipendenti',k==='rete'&&sedi!=null&&fmt(sedi)+' sedi',MOB&&pt!=null&&fmt(pt)+' punti',gam!=null&&k!=='rete'&&!MOB&&fmt(gam)+' prodotti',cty!=null&&fmt(cty)+' paesi'].filter(Boolean).slice(0,2).join(' · ');
+    return{id:a.id,nome:sn(a.id),k,emp,cty,gam,sedi,pv,s,me:a.id===ME,c:(typeof DVC!=='undefined'&&DVC[a.id])||(a.id===ME?'var(--me)':PAL[(i+1)%PAL.length])}})}

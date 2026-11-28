@@ -146,3 +146,19 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 .pcmd{--nb:88px}.pcmd:has(.pcnastri>:nth-child(2)){--nb:126px}.pcmd:has(.pcnastri>:nth-child(3)){--nb:164px}.pcmd:has(.pcnastri>:nth-child(4)){--nb:202px}.pcmd:not(:has(.pcnastri>*)){--nb:44px}
 .pcmd .pcside{bottom:var(--nb)}
 .pcmd .pcttl{max-height:calc(100% - 54px - var(--nb));overflow:auto;scrollbar-width:thin}
+/* telefono e tablet: la stessa home a tutto schermo, ma in colonna (titolo, tabellone 3D, slide, nastri) e si scorre; il giro parte solo col ▶ */
+@media (max-width:899px){
+.pcmd{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;padding:0 12px 18px;-webkit-overflow-scrolling:touch}
+.pcmd .pctilt,.pcmd .pcgrain{display:none}
+.pcmd .pcframe{order:0;position:sticky;top:0;inset:auto;flex:none;margin:0 -12px;border:0;border-bottom:1px solid rgba(36,38,42,.12);background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;pointer-events:auto}
+.pcmd .pcframe>span{position:static;padding:10px 12px}
+.pcmd .pcframe .tl{flex:1 1 100%;padding-bottom:4px;white-space:normal}
+.pcmd .pcframe .tr{flex:1 1 100%;overflow-x:auto;scrollbar-width:none;padding-top:4px}
+.pcmd .pcframe .bl,.pcmd .pcframe .br{display:none}
+.pcmd .pcttl{order:1;position:relative;left:auto;top:auto;width:auto;max-height:none;overflow:visible}
+.pcmd .pcmap,.pcmd.pcvoci .pcmap{order:2;position:relative;inset:auto;flex:none;height:min(96vw,64vh);border-radius:14px;overflow:hidden;opacity:1;filter:none;box-shadow:inset 0 0 0 1px rgba(36,38,42,.08)}
+.pcmd .pcmap .pbd{inset:0!important;left:0!important;top:0!important;width:auto!important;transform:none!important;aspect-ratio:auto!important}
+.pcmd .pcslide,.pcmd.pcvoci .pcslide,.pcmd .pcside{order:3;position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:auto;overflow:visible;flex:none}
+.pcmd .pcnastri{order:4;position:relative;left:auto;right:auto;bottom:auto;flex:none}
+}
+@media (max-width:899px){.pcmd .hvwho span{white-space:normal;text-align:center}.pcmd .pcch:not(.on) span{visibility:hidden}.pcmd .pcsb{overflow-x:hidden}}

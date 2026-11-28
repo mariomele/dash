@@ -563,6 +563,22 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 .pcmd{--nb:88px}.pcmd:has(.pcnastri>:nth-child(2)){--nb:126px}.pcmd:has(.pcnastri>:nth-child(3)){--nb:164px}.pcmd:has(.pcnastri>:nth-child(4)){--nb:202px}.pcmd:not(:has(.pcnastri>*)){--nb:44px}
 .pcmd .pcside{bottom:var(--nb)}
 .pcmd .pcttl{max-height:calc(100% - 54px - var(--nb));overflow:auto;scrollbar-width:thin}
+/* telefono e tablet: la stessa home a tutto schermo, ma in colonna (titolo, tabellone 3D, slide, nastri) e si scorre; il giro parte solo col ▶ */
+@media (max-width:899px){
+.pcmd{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;padding:0 12px 18px;-webkit-overflow-scrolling:touch}
+.pcmd .pctilt,.pcmd .pcgrain{display:none}
+.pcmd .pcframe{order:0;position:sticky;top:0;inset:auto;flex:none;margin:0 -12px;border:0;border-bottom:1px solid rgba(36,38,42,.12);background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;pointer-events:auto}
+.pcmd .pcframe>span{position:static;padding:10px 12px}
+.pcmd .pcframe .tl{flex:1 1 100%;padding-bottom:4px;white-space:normal}
+.pcmd .pcframe .tr{flex:1 1 100%;overflow-x:auto;scrollbar-width:none;padding-top:4px}
+.pcmd .pcframe .bl,.pcmd .pcframe .br{display:none}
+.pcmd .pcttl{order:1;position:relative;left:auto;top:auto;width:auto;max-height:none;overflow:visible}
+.pcmd .pcmap,.pcmd.pcvoci .pcmap{order:2;position:relative;inset:auto;flex:none;height:min(96vw,64vh);border-radius:14px;overflow:hidden;opacity:1;filter:none;box-shadow:inset 0 0 0 1px rgba(36,38,42,.08)}
+.pcmd .pcmap .pbd{inset:0!important;left:0!important;top:0!important;width:auto!important;transform:none!important;aspect-ratio:auto!important}
+.pcmd .pcslide,.pcmd.pcvoci .pcslide,.pcmd .pcside{order:3;position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:auto;overflow:visible;flex:none}
+.pcmd .pcnastri{order:4;position:relative;left:auto;right:auto;bottom:auto;flex:none}
+}
+@media (max-width:899px){.pcmd .hvwho span{white-space:normal;text-align:center}.pcmd .pcch:not(.on) span{visibility:hidden}.pcmd .pcsb{overflow-x:hidden}}
 
 /* sezioni/vetrina.css */
 /* ══ vetrina della home: podio, medagliere, avatar che parlano, entrate animate ══ */
@@ -6572,7 +6588,7 @@ function partita(){
     return`<a href="${mf(k)&&ORD.includes('classifica')?'#classifica" data-st="m:'+k:'#bolle" data-st="bx:'+k}" data-tip="${esc(x[1]+': '+r[0]+'° su '+r[1]+(top!==ME?' · guida '+nm(top)+' con '+fx(k,x[2](top)):' · siamo in testa'))}"><small>${esc(x[1])}</small><b>${fx(k,v)}</b><em style="color:${col(p)}">${r[0]}°/${r[1]}</em></a>`}).join('');
   const prof=`<div class="pf"><small>${esc(PRF.archetipo?'Profilo':'Turno')}</small><b>${esc(PRF.archetipo||('dati al '+new Date(M.aggiornato).toLocaleDateString('it-IT')))}</b></div>`;
   // tabellone: mappa se almeno 3 aziende hanno la sede, altrimenti il campo (scala × visibilità)
-  const FULL=matchMedia('(min-width:900px)').matches&&!/[?&]classica/.test(location.search),geo=D.world&&IDS.filter(hq).length>=3,GL=p3ok(),mob=matchMedia('(max-width:620px)').matches,BDS=[...(geo&&GL?[['plastico','Plastico 3D']]:[]),...(geo?[['mappa','Mappa'],['esagoni','Territori']]:[]),['campus',GL?'Campus 3D':'Campus'],...(GL?[['azienda',W1('Il gruppo 3D','La nostra azienda 3D')],['sede','Reparti 3D']]:[]),['campo','Campo']],bd=BDS.some(b=>b[0]===ST.pb)&&(ST.pbm||!FULL)?ST.pb:FULL&&!ST.foc?hvBoard(BDS,geo,GL):F1&&GL?'azienda':mob?'campo':geo?(GL?'plastico':'mappa'):'campus',gm=bd==='mappa'||bd==='esagoni'||bd==='plastico';
+  const WIDE=matchMedia('(min-width:900px)').matches,FULL=!/[?&]classica/.test(location.search),geo=D.world&&IDS.filter(hq).length>=3,GL=p3ok(),mob=matchMedia('(max-width:620px)').matches,BDS=[...(geo&&GL?[['plastico','Plastico 3D']]:[]),...(geo?[['mappa','Mappa'],['esagoni','Territori']]:[]),['campus',GL?'Campus 3D':'Campus'],...(GL?[['azienda',W1('Il gruppo 3D','La nostra azienda 3D')],['sede','Reparti 3D']]:[]),['campo','Campo']],bd=BDS.some(b=>b[0]===ST.pb)&&(ST.pbm||!FULL)?ST.pb:FULL&&!ST.foc?hvBoard(BDS,geo,GL):F1&&GL?'azienda':mob?'campo':geo?(GL?'plastico':'mappa'):'campus',gm=bd==='mappa'||bd==='esagoni'||bd==='plastico';
   const nrm=k=>{const x=vx(k),v=IDS.map(id=>x?x[2](id):null).filter(q=>q>0).map(Math.log),a=Math.min(...v),b=Math.max(...v);return id=>{const q=x&&x[2](id);return q>0&&b>a?(Math.log(q)-a)/(b-a):.3}},cOf=id=>id===ME?'var(--me)':dvk(id)?dc(id):'var(--ac)';
   const LI=Math.max(0,L.indexOf(ln)),CAZ=.6+LI*.85;
   // tema di settore: profilo.tema o una tavolozza dall'archetipo
@@ -6582,7 +6598,7 @@ function partita(){
     if(ST.pz!=='mondo'&&ST.pz!=='europa'){const P=IDS.map(hq).filter(Boolean).map(h=>pj(h.lon,h.lat)),x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));
       let w=Math.max(x1-x0,8)*1.5,h=Math.max(y1-y0,4)*1.6;if(w/h>D.world.W/D.world.H)h=w*D.world.H/D.world.W;else w=h*D.world.W/D.world.H;vb=[(x0+x1-w)/2,(y0+y1-h)/2+h*.06,w,h];svg=svg.replace(/viewBox="[^"]*"/,`viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}"`)}
     // a schermo intero l'inquadratura prende le proporzioni della finestra, così la mappa riempie tutto
-    if(FULL){const d2=bd==='mappa'||bd==='esagoni',Ar=d2?Math.max(300,innerWidth-Math.min(.54*innerWidth,920)-70)/Math.max(200,innerHeight-340):innerWidth/Math.max(300,innerHeight);let[x,y,w,h]=vb;if(d2){x-=w*.06;w*=1.12;y-=h*.08;h*=1.16}else{y-=h*.34;h*=1.36}if(w/h<Ar){const n=h*Ar;x-=(n-w)/2;w=n}else{const n=w/Ar;y-=(n-h)/2;h=n}vb=[x,y,w,h];svg=svg.replace(/viewBox="[^"]*"/,`viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}"`)}
+    if(FULL){const d2=bd==='mappa'||bd==='esagoni',Ar=!WIDE?1:d2?Math.max(300,innerWidth-Math.min(.54*innerWidth,920)-70)/Math.max(200,innerHeight-340):innerWidth/Math.max(300,innerHeight);let[x,y,w,h]=vb;if(d2){x-=w*.06;w*=1.12;y-=h*.08;h*=1.16}else{y-=h*.34;h*=1.36}if(w/h<Ar){const n=h*Ar;x-=(n-w)/2;w=n}else{const n=w/Ar;y-=(n-h)/2;h=n}vb=[x,y,w,h];svg=svg.replace(/viewBox="[^"]*"/,`viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}"`)}
     IDS.forEach(id=>{const h=hq(id);if(h){const[a,b]=pj(h.lon,h.lat);PX[id]=[(a-vb[0])/vb[2]*100,(b-vb[1])/vb[3]*100]}});
     // plastico 3D: stessa inquadratura, torri alte quanto il valore della lente
     if(bd==='plastico'){svg='<div class="p3"></div>';const fe=nrm('emp');window.P3D={mode:'map',vb,home:(D.export&&D.export.rp)||'IT',cam:CAZ,items:IDS.filter(id=>PX[id]).map(id=>{const h=hq(id),[a,b]=pj(h.lon,h.lat),v=lv(id);return{id,x:a,y:b,h:v==null?.03:v,f:fe(id),c:cOf(id),me:id===ME}})}}else window.P3D=null;
@@ -6645,7 +6661,7 @@ function partita(){
   // home a schermo intero (computer): barra delle risorse, mappa, colonna a schede, lenti in basso. ?classica la spegne
   // home: a rotazione le infografiche vere delle sezioni, con il plastico 3D (solo qui) che segue ogni scena
   const LMAP={home:'forza',regia:'forza',confronto:'forza',classifica:'forza',dossier:'forza',pressione:'minaccia',rete:'minaccia',testa:'minaccia',gamma:'minaccia',visibilita:'visib',social:'visib',tono:'visib',seo2:'visib',geo2:'visib',reputazione:'visib',pubblicita:'visib',engag:'visib',osint:'moto',cronologia:'moto',segnali:'moto',stabilimenti:'moto',storico:'anni',bolle:'mis'};
-  const HS=['copertina',...ORD.filter(x=>!['partita','home','fonti'].includes(x)&&SEC[x])],TS=x=>x==='copertina'?['Il quadro',null,'']:SEC[x],hs=HS.includes(ST.hs)?ST.hs:HS[0],HI=Math.max(0,HS.indexOf(hs)),GIRO=FULL&&HS.length>0&&ST.giro!=='0'&&!SIM&&!ST.foc,GT=hvDur(hs);
+  const HS=['copertina',...ORD.filter(x=>!['partita','home','fonti'].includes(x)&&SEC[x])],TS=x=>x==='copertina'?['Il quadro',null,'']:SEC[x],hs=HS.includes(ST.hs)?ST.hs:HS[0],HI=Math.max(0,HS.indexOf(hs)),GIRO=FULL&&HS.length>0&&(WIDE?ST.giro!=='0':ST.giro==='1')&&!SIM&&!ST.foc,GT=hvDur(hs);
   window.HVHS=HS;const nxS=d=>HS[(HI+d+HS.length)%HS.length],lensOf=x=>{const k=LMAP[x];return L.some(q=>q[0]===k)?k:L[0][0]};
   clearTimeout(window.PGIRO);if(GIRO)window.PGIRO=setTimeout(function nx(){if((location.hash.slice(1)||ORD[0])!=='partita'||ST.giro==='0')return;if(document.hidden||document.querySelector('.pcslide:hover,.pcchap:hover')){window.PGIRO=setTimeout(nx,1500);return}ST.hs=nxS(1);ST.pl=lensOf(ST.hs);show()},GT);
   if(FULL){
@@ -6755,8 +6771,8 @@ function p3(){
     const x=S.mode==='map'?(it.x-P3.c[0])*P3.s:it.x*16,z=S.mode==='map'?(it.y-P3.c[1])*P3.s:it.y*16;t.g.position.set(x,0,z)});
   Object.keys(P3.T).forEach(id=>{if(!seen[id]){P3.tw.remove(P3.T[id].g);delete P3.T[id]}});
   if(S.cam!=null&&!P3.user)P3.az=S.cam;if(S.mode==='sede')p3sedeSet(S,host);if(S.mode==='azienda')p3azSet(S,host);
-  if(S.mode!=='azienda'){P3.ho=.27;P3.vo=.13}const fit=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);r.domElement.style.width='100%';r.domElement.style.height='100%';P3.cam.aspect=w/h;if(host.closest('.pcmd'))P3.cam.setViewOffset(w,h,w*P3.ho,-h*P3.vo,w,h);else P3.cam.clearViewOffset();P3.cam.updateProjectionMatrix()};fit();
-  if(!P3.ro){P3.ro=new ResizeObserver(()=>{const h=r.domElement.parentNode;if(h){const w=h.clientWidth,hh=h.clientHeight;r.setSize(w,hh,false);P3.cam.aspect=w/Math.max(1,hh);if(h.closest('.pcmd'))P3.cam.setViewOffset(w,hh,w*P3.ho,-hh*P3.vo,w,hh);P3.cam.updateProjectionMatrix()}})}P3.ro.disconnect();P3.ro.observe(host);
+  if(S.mode!=='azienda'){P3.ho=.27;P3.vo=.13}const fit=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);r.domElement.style.width='100%';r.domElement.style.height='100%';P3.cam.aspect=w/h;if(host.closest('.pcmd')&&innerWidth>=900)P3.cam.setViewOffset(w,h,w*P3.ho,-h*P3.vo,w,h);else P3.cam.clearViewOffset();P3.cam.updateProjectionMatrix()};fit();
+  if(!P3.ro){P3.ro=new ResizeObserver(()=>{const h=r.domElement.parentNode;if(h){const w=h.clientWidth,hh=h.clientHeight;r.setSize(w,hh,false);P3.cam.aspect=w/Math.max(1,hh);if(h.closest('.pcmd')&&innerWidth>=900)P3.cam.setViewOffset(w,hh,w*P3.ho,-hh*P3.vo,w,hh);else P3.cam.clearViewOffset();P3.cam.updateProjectionMatrix()}})}P3.ro.disconnect();P3.ro.observe(host);
   if(!P3.run){P3.run=1;P3.az0=P3.az0??.6;const v=new T.Vector3(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const loop=t=>{if(!r.domElement.isConnected){P3.run=0;return}requestAnimationFrame(loop);
       // camera: si avvicina dolcemente all'inquadratura della scena, finché l'utente non la prende in mano
@@ -6812,7 +6828,7 @@ function p3sedeSet(S,host){if(!P3.rm)return;const cur=S.cur,n=P3.rm.length,W=P3.
 // (dipendenti, prodotti in gamma, paesi serviti, sedi); quando un dato manca si usa una quantità media e l'etichetta non lo mostra.
 function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,PW=44,PD=36,ISO=n===3,RD=ISO?PW:PD,EL=ISO?.62:.72;
   // disposizione: tra 1 fila, 2+1 (o colonna con 2 sedi) sceglie quella che, vista dalla camera, riempie meglio lo spazio libero (in copertina la slide copre la destra)
-  const hs=document.querySelector('.pbd .p3'),W0=hs&&hs.clientWidth||1200,H0=hs&&hs.clientHeight||700,cmd=!!(hs&&hs.closest('.pcmd')),
+  const hs=document.querySelector('.pbd .p3'),W0=hs&&hs.clientWidth||1200,H0=hs&&hs.clientHeight||700,cmd=!!(hs&&hs.closest('.pcmd'))&&W0>=600&&innerWidth>=900,
     fw=cmd?Math.max(.3,(W0-Math.min(W0*.54,920)-70)/W0):.8,NB=cmd&&parseFloat(getComputedStyle(hs.closest('.pcmd')).getPropertyValue('--nb'))||110,fh=cmd?Math.max(.4,(H0-230-NB)/H0):.88,tf=2*Math.tan(16*Math.PI/180),
     dist=(c,az)=>{const r=Math.ceil(n/c),bw=c*PW+10,bd=r*RD+10,pw=bw*Math.cos(az)+bd*Math.sin(az),pd=(bw*Math.sin(az)+bd*Math.cos(az))*Math.sin(EL)+12;return Math.max(pw/(fw*W0/H0),pd/fh)/tf*1.16};
   let cols=Math.min(2,n),AZ=.45;for(let c=cols;c<=Math.min(3,n);c++)[.15,.3,.45].forEach(a=>{if(dist(c,a)<dist(cols,AZ)){cols=c;AZ=a}});

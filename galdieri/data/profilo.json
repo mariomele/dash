@@ -91,7 +91,8 @@
     "sedi",
     "maps"
    ],
-   "sez": "stabilimenti"
+   "sez": "stabilimenti",
+   "frase": "La rete Rent copre l'Italia, Petroli e Auto stanno fra Salerno e Avellino: i luoghi che già condividiamo devono vendere anche le altre divisioni."
   },
   {
    "nome": "Responsabile flotte e aziende",
@@ -101,7 +102,8 @@
     "pv",
     "etv"
    ],
-   "sez": "asales"
+   "sez": "asales",
+   "frase": "Aziende e partite IVA comprano da tre società diverse: un'offerta unica con veicolo, carta IP Plus, wallbox Energy e officina è la mossa più rapida."
   },
   {
    "nome": "Marketing locale",
@@ -113,7 +115,8 @@
     "etv",
     "ads"
    ],
-   "sez": "amkt"
+   "sez": "amkt",
+   "frase": "La forza digitale è tutta in Auto e Rent; Petroli è quasi invisibile online e le recensioni dei punti più visti vanno sistemate."
   },
   {
    "nome": "Direttore finanziario",
@@ -122,7 +125,8 @@
     "rev",
     "emp"
    ],
-   "sez": "gruppo"
+   "sez": "gruppo",
+   "frase": "Auto è il motore (680 M€), Rent cresce in fretta ma con margini sottili, Petroli perde ricavi da tre anni: -43,8% dal 2022."
   }
  ],
  "costi": {
@@ -157,5 +161,6 @@
   "acqua": "#0b0c10",
   "luce": "#ffd0e4"
  },
- "s": "val"
+ "s": "val",
+ "scena": "rete"
 }

@@ -1,5 +1,5 @@
 /* ══ tema chiaro in stile airsup (carta calda, vetro chiaro, inchiostro). Si attiva con html[data-tema=chiaro], il pulsante ☀/☾ alterna ══ */
-html[data-tema=chiaro]{--bg:#ece6da;--p:rgba(250,247,240,.86);--p2:#f3eee4;--ln:rgba(36,38,42,.13);--tx:#24262a;--ink2:#4a4c52;--mut:#77736a;
+html[data-tema=chiaro]{--bg:#ece6da;--p:rgba(250,247,240,.86);--p2:#f3eee4;--ln:rgba(36,38,42,.13);--tx:#24262a;--ink2:#4a4c52;--mut:#66625a;
  --srf:#f6f2ea;--srf2:#efe9de;--line:rgba(36,38,42,.10);--line2:rgba(36,38,42,.18);--ac:#3d7bd9;--red:#d2493a;--grn:#3f9a6a;color-scheme:light;
  background:radial-gradient(1100px 560px at 80% -10%,rgba(201,106,58,.10),transparent 62%),#ece6da fixed}
 html[data-tema=chiaro] body{color:var(--tx)}
@@ -9,8 +9,8 @@ html[data-tema=chiaro] .bar{background:rgba(246,242,234,.86)!important}
 html[data-tema=chiaro] .card{background:rgba(250,247,240,.84);border-color:rgba(36,38,42,.10)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 34px rgba(60,45,20,.10);backdrop-filter:blur(14px)}
 html[data-tema=chiaro] .card>h3:first-child,html[data-tema=chiaro] th{background:rgba(36,38,42,.025)}
 html[data-tema=chiaro] tbody tr:hover>td{background-color:rgba(36,38,42,.04)}
-html[data-tema=chiaro] :is(.sd-h,.sd-g>button em,.sd-ic,.sd-f,.pl-k,#v2dd a em){color:#8b867b}
-html[data-tema=chiaro] .sd-g>button::after{border-color:#8b867b}
+html[data-tema=chiaro] :is(.sd-h,.sd-g>button em,.sd-ic,.sd-f,.pl-k,#v2dd a em){color:#66625a}
+html[data-tema=chiaro] .sd-g>button::after{border-color:#66625a}
 html[data-tema=chiaro] :is(.sd-g>button:hover,.sd-1:hover,.sd-g>div a:hover,.sd-g>div a.on,.sd-1.on,.sd-tg:hover,.c-pn a:hover,.v2menu:hover,#v2crumb>b:hover,#v2dd a:hover,#v2dd a.on){color:#111!important;background:rgba(36,38,42,.06)}
 html[data-tema=chiaro] :is(.sd-k,.c-k,kbd,.seg,main select,main input,.v2more,.lts span){background:rgba(36,38,42,.04)}
 html[data-tema=chiaro] :is(.pl-box,#v2dd){background:#f8f5ef;box-shadow:0 30px 90px rgba(60,45,20,.25)}
@@ -33,3 +33,11 @@ html[data-tema=chiaro] .pb i{color:#fff}
 /* testi che la v2 scrive bianchi fissi */
 html[data-tema=chiaro] :is(.sd-logo,.sd-tg:hover,.sd-k:hover,.c-k:hover,.sd-g.cur>button,#v2crumb>b,.sh h2,.kpi b,.pl-in input,.v2more:hover,#v2crumb>em:hover,#v2crumb>em[aria-expanded=true],#v2crumb>[aria-expanded=true],h1,h2,h3,.card>h3,#lg1,#lg2){color:var(--tx)!important}
 html[data-tema=chiaro] :is(select,.bar select){background:#fff!important;color:var(--tx)!important;border:1px solid var(--line2)!important}
+/* leggibilità (contrasto WCAG ≥ 4,5:1): il colore di marca come testo si scurisce sul fondo chiaro; grafica e fondi restano accesi */
+:root{--met:var(--me)}
+html[data-tema=chiaro]{--met:color-mix(in srgb,var(--me) 44%,#1a1a1a)}
+html[data-tema=chiaro] svg text[fill="var(--me)"],html[data-tema=chiaro] svg text[style*="fill:var(--me)"]{fill:var(--met)!important}
+html[data-tema=chiaro] summary{opacity:1;color:#2c5fae}html[data-tema=scuro] summary{opacity:.9}
+html[data-tema=chiaro] .lts b{filter:brightness(.62) saturate(1.2)}
+.live{color:#1d1a14!important}.tick.pt .live{color:#fff!important;background:color-mix(in srgb,var(--ac) 78%,#000)!important}
+.lsc>b{filter:brightness(.78)}

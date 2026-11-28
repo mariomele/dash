@@ -45,7 +45,7 @@ function hvAv(nome,i){let h=0;for(const c of nome)h=h*31+c.charCodeAt(0)>>>0;con
 function hvStage(V){const who=[...new Set(V.map(v=>v.nome))];
   return`<div class="hvv" data-v='${esc(JSON.stringify(V.map(v=>[who.indexOf(v.nome),v.nome,v.sub||'',v.t||'',v.v??null,v.tag||''])))}'><div class="hvbub" aria-live="polite"><div class="hvbh"><b></b><small></small><span class="hvvo"></span></div><p></p></div><div class="hvstage">${who.map((n,i)=>hvAv(n,i)).join('')}</div><div class="hvdots">${V.map(()=>'<i></i>').join('')}</div></div>`}
 function hvTalk(el){const V=JSON.parse(el.dataset.v),av=[...el.querySelectorAll('.hvav')],bub=el.querySelector('.hvbub'),dots=[...el.querySelectorAll('.hvdots i')],per=Math.max(3000,hvDur(el.closest('[data-sez]').dataset.sez)/V.length);
-  let k=0,tt;const col=v=>v>=8?'#3f9a6a':v>=6?'#c9a227':v>=5?'#d9822b':'#d2493a';
+  let k=0,tt;const dk=document.documentElement.dataset.tema==='scuro',col=v=>(dk?[ '#5fd08a','#e3c34a','#f0a050','#f07a6c']:['#2c7a50','#7d6300','#9a520f','#b23a2c'])[v>=8?0:v>=6?1:v>=5?2:3];
   const say=()=>{if(!el.isConnected){clearInterval(tt);return}const[a,n,sub,t,v,tag]=V[k%V.length];av.forEach((x,i)=>x.classList.toggle('on',i===a));dots.forEach((d,i)=>d.classList.toggle('on',i===k%V.length));
     bub.querySelector('b').textContent=n;bub.querySelector('small').textContent=sub;const vo=bub.querySelector('.hvvo');vo.textContent=v!=null?v+'/10':tag;vo.style.color=v!=null?col(v):'';vo.hidden=v==null&&!tag;
     const ax=av[a],p=bub.querySelector('p');bub.style.setProperty('--x',ax?((ax.offsetLeft+ax.offsetWidth/2)/el.offsetWidth*100).toFixed(1)+'%':'50%');
@@ -59,8 +59,96 @@ function hvAnim(b){b.classList.add('hvanim');let i=0;b.querySelectorAll('svg :is
   b.querySelectorAll('tbody').forEach(t=>[...t.rows].slice(8).forEach(r=>r.remove()))}
 // costruisce la slide: true se l'ha fatta la vetrina, false per tornare all'infografica della sezione
 function hvSlide(id,b){
+  if(id==='copertina'){b.innerHTML=hvCop();hvCount(b);return true}
   const V=hvVoci(id);if(V&&V.length){b.innerHTML=hvStage(V);b.closest('.pcmd')?.classList.add('pcvoci');hvTalk(b.querySelector('.hvv'));return true}
-  const o=(id==='confronto'||id==='dossier')?null:hvRows(id);if(o&&o.rows.length>=3){b.innerHTML=hvPodio(o);hvCount(b);return true}
-  if(id==='confronto'||id==='dossier'){const h=hvMed();if(h){b.innerHTML=h;return true}}
+  const o=(id==='confronto'||id==='dossier')?null:hvRows(id);if(o&&o.rows.length>=3){b.innerHTML=hvPodio(o);hvCount(b);hv3d(o.rows);return true}
+  if(id==='confronto'||id==='dossier'){const h=hvMed();if(h){b.innerHTML=h;hv3d(null,hvLead());return true}}
   return false
 }
+
+// ── il messaggio della slide, scritto dai numeri (mai inventato): va nella card del titolo ──
+const hvLv=id=>{const f=forza(id);return f==null?null:1+Math.round(9*f)};
+const hvLead=()=>{const c={};MET.forEach(m=>{const r=rank(m.k);if(r.length>1)c[r[0].id]=(c[r[0].id]||0)+1});return c};
+function hvMsg(id){
+  const pos=(R,f)=>{const i=R.findIndex(x=>x.me||x.id===ME);return i};
+  if(id==='copertina'){const R=IDS.filter(i=>forza(i)!=null).sort((a,b)=>forza(b)-forza(a)),i=R.indexOf(ME),t=F1?null:press()[0];
+    return{t:i<0?esc(nm(ME))+': il quadro di oggi':i===0?'Siamo in testa: <b>1° su '+R.length+'</b>'+(t?', ma '+esc(sn(t.id))+' ci pesa di più':''):'Siamo <b>'+(i+1)+'° su '+R.length+'</b>, davanti a noi '+esc(sn(R[i-1]))+(t?(t.id===R[i-1]?', che è anche la minaccia principale':' · minaccia principale '+esc(sn(t.id))):''),k:hvLv(ME)!=null?hvLv(ME)+'':'',s:'/10',d:'Il nostro livello: forza da 1 a 10',p:'forza'}}
+  const V=hvVoci(id);if(V&&V.length){const v=V.map(x=>x.v).filter(x=>x!=null);
+    return v.length?{t:V.length+' persone giudicano '+esc(sn(ME))+': voto medio <b>'+(v.reduce((a,b)=>a+b,0)/v.length).toLocaleString('it-IT',{maximumFractionDigits:1})+'/10</b>',k:Math.min(...v)+'–'+Math.max(...v),s:'voti',p:'nascosto: parlano gli esperti'}:{t:esc(V[0].t),p:'nascosto: parla l\'esperto'}}
+  const o=(id==='confronto'||id==='dossier')?null:hvRows(id);
+  if(o&&o.rows.length>=3){const R=o.rows,i=pos(R),L=R[0],nn=x=>esc(x.nome||sn(x.id));
+    return{t:i===0?'Siamo <b>primi</b>, davanti a '+nn(R[1]):nn(L)+' in testa'+(i>0?', noi <b>'+(i+1)+'° su '+R.length+'</b>':''),k:i<0?'':(i+1)+'°',s:i<0?'':'su '+R.length,p:'torri = '+(o.t||'classifica')}}
+  if(id==='confronto'||id==='dossier'){const c=hvLead(),m=Object.values(c).reduce((a,b)=>a+b,0),best=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+    return{t:(c[ME]?'Siamo primi in <b>'+c[ME]+' misure su '+m+'</b>':'Non siamo primi in nessuna delle '+m+' misure')+(best&&best[0]!==ME?' · '+esc(sn(best[0]))+' in '+best[1]:''),k:(c[ME]||0)+'',s:'su '+m,p:'oro = chi è primo in più misure'}}
+  const dq=[...(PRF.domande||[]).map(d=>[d.q,d.sez]),...DOMQ].find(d=>d[1]===id);
+  return{t:esc(dq?dq[0]:(SEC[id]?SEC[id][2]:'').split('. ')[0]),k:hvLv(ME)!=null?hvLv(ME)+'':'',s:'/10',d:'Il nostro livello: forza da 1 a 10'}
+}
+// copertina del giro: tre numeri grandi
+function hvCop(){const R=IDS.filter(i=>forza(i)!=null).sort((a,b)=>forza(b)-forza(a)),i=R.indexOf(ME),t=F1?null:press()[0],l=hvLv(ME);
+  const T=[[l!=null?l:'—','/10','Il nostro livello','forza media sulle misure raccolte'],[i<0?'—':i+1,'° su '+R.length,'Posizione','fra le aziende monitorate'],t?[Math.round(t.v),'/100','Minaccia principale',sn(t.id)]:null].filter(Boolean);
+  return`<div class="hvcop"><div class="hvwho">${hvLg(ME,1)}<span>${esc(nm(ME))}</span></div><div class="hvcg">${T.map((x,k)=>`<div class="hvc" style="--d:${(.2+k*.18).toFixed(2)}s"><b${typeof x[0]==='number'?` data-to="${x[0]}"`:''}>${x[0]}</b><small>${esc(x[1])}</small><em>${esc(x[2])}</em><span>${esc(x[3])}</span></div>`).join('')}</div><p class="hvdt">dati al ${new Date(M.aggiornato).toLocaleDateString('it-IT')} · ${IDS.length} aziende · ogni numero ha stato e fonte nelle pagine</p></div>`}
+// il plastico segue la slide: torri alte quanto la classifica, oro/argento/bronzo ai primi tre, le altre spente
+function hv3d(R,lead){const S=window.P3D;if(!S||typeof p3!=='function')return;const md=['#e7b84a','#b8bcc4','#cf9a6c'];
+  let rk={},h={};if(R){const mx=Math.max(...R.map(x=>Math.abs(x.v)),1e-9);R.forEach((x,i)=>{rk[x.id]=i;h[x.id]=Math.max(.03,x.v/mx)})}
+  else if(lead){const o=Object.entries(lead).sort((a,b)=>b[1]-a[1]),mx=o.length?o[0][1]:1;o.forEach(([id,c],i)=>{rk[id]=i;h[id]=c/mx})}
+  S.items.forEach(it=>{const r=rk[it.id];if(h[it.id]!=null)it.h=h[it.id];else if(R)it.h=.03;it.c=it.me?'var(--me)':r!=null&&r<3?md[r]:'#c9c2b4'});
+  try{p3()}catch(e){}
+  document.querySelectorAll('.pcmd .pb[data-id]').forEach(e=>{const r=rk[e.dataset.id];e.classList.toggle('hvoff',!(r!=null&&r<3)&&e.dataset.id!==ME)})}
+// ── navigazione: frecce e spazio, «Torna al giro», indice della pagina ──
+addEventListener('keydown',e=>{const t=e.target;if(e.metaKey||e.ctrlKey||e.altKey||t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  if(document.getElementById('hvsto')){if(e.key==='Escape')hvSto.x();else if(e.key==='ArrowRight')hvSto.go(1);else if(e.key==='ArrowLeft')hvSto.go(-1);else return;e.preventDefault();return}
+  const pal=document.getElementById('v2pal');if(pal&&!pal.hidden)return;const id=ORD.includes(location.hash.slice(1))?location.hash.slice(1):ORD[0],g=document.querySelectorAll('.pcmd .pcgiro button');
+  if(g.length&&!ST.foc){const b={ArrowLeft:g[0],' ':g[1],ArrowRight:g[2]}[e.key];if(b){e.preventDefault();b.click()}return}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const i=ORD.indexOf(id)+(e.key==='ArrowRight'?1:-1);if(ORD[i]){e.preventDefault();location.hash=ORD[i]}}});
+function hvNav(){const id=location.hash.slice(1)||ORD[0];if(id==='partita')ST.dag='';
+  let b=document.getElementById('hvback');if(ST.dag&&SEC[ST.dag]&&id!=='partita'){if(!b){b=document.createElement('a');b.id='hvback';b.href='#partita';b.addEventListener('click',()=>{ST.giro='1';ST.dag=''});document.body.append(b)}b.innerHTML='<b>‹</b> Torna al giro <small>riprende da «'+esc(SEC[ST.dag][0])+'»</small>'}else if(b)b.remove();
+  const sec=document.querySelector('main>section');if(!sec||id==='partita'||sec.querySelector('.hvtoc'))return;
+  const H=[...sec.querySelectorAll(':scope>.card>h3:first-child,:scope>details.card>summary,:scope>div>.card>h3:first-child')].filter(h=>h.textContent.trim().length>2).slice(0,10);if(H.length<3)return;
+  const n=document.createElement('nav');n.className='hvtoc';n.setAttribute('aria-label','In questa pagina');n.innerHTML='<small>In questa pagina</small>'+H.map((h,i)=>`<button type="button" data-i="${i}">${esc([...h.childNodes].map(c=>c.textContent).join(' ').trim().replace(/\s+/g,' ').slice(0,46))}</button>`).join('');
+  n.addEventListener('click',e=>{const x=e.target.closest('button');if(x)H[x.dataset.i].closest('.card,details').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+  (sec.querySelector(':scope>p.lead')||sec.querySelector('.sh')).after(n)}
+new MutationObserver(()=>{clearTimeout(hvNav.t);hvNav.t=setTimeout(hvNav,40)}).observe(document.getElementById('main'),{childList:true});
+// ── telefono: le stesse slide come storie da sfogliare ──
+const hvSto={i:0,t:0,x(){clearTimeout(hvSto.t);document.getElementById('hvsto')?.remove();document.documentElement.classList.remove('hvlock')},
+  go(d){const H=window.HVHS||[];hvSto.show(hvSto.i+d<0?0:hvSto.i+d)},
+  show(i){const H=window.HVHS||[],o=document.getElementById('hvsto');if(!o)return;if(i>=H.length){hvSto.x();return}hvSto.i=i;clearTimeout(hvSto.t);const id=H[i],ar=NAVA.find(a=>a[2].includes(id)),T=id==='copertina'?'Il quadro':SEC[id][0],dur=hvDur(id);
+    o.querySelectorAll('.hvbars i').forEach((b,k)=>{b.className=k<i?'fatto':k===i?'on':'';b.style.setProperty('--t',dur+'ms')});
+    o.querySelector('header small').textContent=(id==='copertina'?'Inizio':ar?ar[1]:'')+' · '+(i+1)+' / '+H.length;o.querySelector('header h2').textContent=T;o.querySelector('header p').innerHTML=hvMsg(id).t;
+    const g=o.querySelector('.hvgo');g.hidden=id==='copertina';g.href='#'+id;const b=document.createElement('div');b.className='pcsb';b.dataset.sez=id;o.querySelector('.pcsb').replaceWith(b);pslide(b);
+    hvSto.t=setTimeout(()=>hvSto.go(1),dur)}};
+function hvStorie(){if(document.getElementById('hvsto'))return;const H=window.HVHS||[],o=document.createElement('div');o.id='hvsto';o.setAttribute('role','dialog');o.setAttribute('aria-label','Il riassunto in schede');
+  o.innerHTML=`<div class="hvbars">${H.map(()=>'<i></i>').join('')}</div><header><small></small><button class="hvx" type="button" aria-label="Chiudi">×</button><h2></h2><p></p></header><div class="pcsb"></div><a class="hvgo" href="#">Apri la sezione ›</a><button class="hvtap l" type="button" aria-label="Scheda precedente"></button><button class="hvtap r" type="button" aria-label="Scheda successiva"></button>`;
+  document.body.append(o);document.documentElement.classList.add('hvlock');
+  o.querySelector('.hvx').onclick=hvSto.x;o.querySelector('.hvtap.l').onclick=()=>hvSto.go(-1);o.querySelector('.hvtap.r').onclick=()=>hvSto.go(1);o.querySelector('.hvgo').addEventListener('click',()=>{ST.dag=(window.HVHS||[])[hvSto.i];hvSto.x()});
+  let x0=null;o.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});o.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)hvSto.go(dx<0?1:-1);x0=null});
+  hvSto.show(0)}
+
+// ── il tabellone della home cambia a ogni slide: podio e medagliere sul 3D, le altre a turno su tutte le viste ──
+function hvKind(id){if(id==='copertina')return'cop';const V=hvVoci(id);if(V&&V.length)return'voci';if(id==='confronto'||id==='dossier')return'med';const o=hvRows(id);return o&&o.rows.length>=3?'podio':'info'}
+function hvBoard(B,geo,GL){const H=['copertina',...ORD.filter(x=>!['partita','home','fonti'].includes(x)&&SEC[x])],id=H.includes(ST.hs)?ST.hs:H[0],i=H.indexOf(id),k=hvKind(id),K=B.map(b=>b[0]),D3=K.filter(x=>GL&&(x==='plastico'||x==='campus'));
+  // cambio di capitolo (o copertina) = si passa di reparto in reparto
+  // copertina = la nostra azienda (o il gruppo) ricostruita in 3D
+  if(k==='cop'&&K.includes('azienda'))return'azienda';K.splice(0,K.length,...K.filter(x=>x!=='azienda'));
+  if(K.includes('sede')){if(k==='cop')return'sede';const ro=x=>hvRooms().findIndex(r=>r.s.includes(x));if(i>0&&ro(id)!==ro(H[i-1]))return'sede'}
+  K.splice(0,K.length,...K.filter(x=>x!=='sede'));
+  if(k==='cop')return K[0];if((k==='podio'||k==='med'||k==='voci')&&D3.length)return D3[i%D3.length];const b=K[i%K.length];
+  // sulle mappe 2D anche lo zoom gira: area, Europa, mondo
+  if(b==='mappa'||b==='esagoni')ST.pz=['area','europa'][Math.floor(i/K.length)%2];return b}
+
+// i reparti: un capitolo del giro = una stanza; le analisi degli esperti hanno una stanza ciascuna (Sales, Marketing…)
+const HVSOLO=['asales','amkt','apov','amarca'];
+function hvRooms(){const R=[];ORD.filter(x=>!['partita','home','fonti'].includes(x)&&SEC[x]).forEach(x=>{const a=HVSOLO.includes(x)?SEC[x][0].replace(/^Analisi (di )?/i,'').replace(/:.*/,''):(NAVA.find(q=>q[2].includes(x))||[,''])[1];
+  let r=R.find(q=>q.l.toLowerCase()===a.toLowerCase());if(!r)R.push(r={l:a,s:[],c:PAL[R.length%PAL.length],t:/sales|commerc|vista|esperti|marca/i.test(a)?'tav':/marketing|social/i.test(a)?'bill':/mercato|stabil/i.test(a)?'mag':'desk'});r.s.push(x)});return R}
+
+// la nostra azienda in 3D (tabellone «azienda»): il tipo di attività sceglie l'allestimento del lotto.
+// Ordine: aziende[].tipo, poi profilo.scena (solo per noi), poi parole chiave in settore e archetipo del profilo; altrimenti fabbrica.
+const HVTIPI=['fabbrica','alimentare','vino','rete','digitale','turismo','energia'],
+  HVKIT=[[/vin[oi]|cantin|agro|oleific|olio/i,'vino'],[/aliment|gdo|bevand|food|dolci|pasta/i,'alimentare'],[/turism|ospital|hotel|ristor|resort/i,'turismo'],[/energ|utility|regolat|rinnovabil/i,'energia'],
+    [/retail|caten|negoz|automotive|mobilit|punti vendita|concession|franchis/i,'rete'],[/software|saas|digital|e-commerce|d2c|servizi b2b|consulen|agenzi/i,'digitale']];
+function hvTipo(a){const t=(a.tipo||(a.id===ME?PRF.scena:'')||'').toLowerCase();if(HVTIPI.includes(t))return t;
+  const s=[t,a.settore,a.descr,a.id===ME||F1?PRF.archetipo:''].filter(Boolean).join(' '),k=HVKIT.find(r=>r[0].test(s));return k?k[1]:'fabbrica'}
+function hvScena(){let L=F1?A.filter(a=>a.gruppo==='noi'):A.filter(a=>a.id===ME);if(!L.length)L=A.slice(0,1);
+  const g=(k,id)=>{const x=vx(k),v=x&&x[2](id);return typeof v==='number'&&isFinite(v)?v:null};
+  return L.slice(0,6).map((a,i)=>{const emp=g('emp',a.id),cty=g('cty',a.id),gam=g('gam',a.id),sedi=g('sedi',a.id),k=hvTipo(a);
+    const s=[emp!=null&&fmt(emp)+' dipendenti',k==='rete'&&sedi!=null&&fmt(sedi)+' sedi',gam!=null&&k!=='rete'&&fmt(gam)+' prodotti',cty!=null&&fmt(cty)+' paesi'].filter(Boolean).slice(0,2).join(' · ');
+    return{id:a.id,nome:sn(a.id),k,emp,cty,gam,sedi,s,me:a.id===ME,c:a.id===ME?'var(--me)':PAL[(i+1)%PAL.length]}})}

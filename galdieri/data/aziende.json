@@ -79,7 +79,8 @@
     "https://www.google.com/maps?cid=17799984214230809243&hl=en&gl=IT"
    ]
   },
-  "colore": "#E63383"
+  "colore": "#E63383",
+  "tipo": "energia"
  },
  {
   "id": "auto",
@@ -154,7 +155,8 @@
     "https://www.google.com/maps?cid=16772916565175012766&hl=en&gl=IT"
    ]
   },
-  "colore": "#FF6C28"
+  "colore": "#FF6C28",
+  "tipo": "rete"
  },
  {
   "id": "rent",
@@ -223,6 +225,7 @@
     "https://www.google.com/maps?cid=3590723305753663719&hl=en&gl=IT"
    ]
   },
-  "colore": "#4C95D0"
+  "colore": "#4C95D0",
+  "tipo": "rete"
  }
 ]

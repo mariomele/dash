@@ -117,7 +117,7 @@ function p3sedeSet(S,host){if(!P3.rm)return;const cur=S.cur,n=P3.rm.length,W=P3.
 function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,PW=44,PD=36,ISO=n===3,RD=ISO?PW:PD,EL=ISO?.62:.72;
   // disposizione: tra 1 fila, 2+1 (o colonna con 2 sedi) sceglie quella che, vista dalla camera, riempie meglio lo spazio libero (in copertina la slide copre la destra)
   const hs=document.querySelector('.pbd .p3'),W0=hs&&hs.clientWidth||1200,H0=hs&&hs.clientHeight||700,cmd=!!(hs&&hs.closest('.pcmd')),
-    fw=cmd?Math.max(.3,(W0-Math.min(W0*.54,920)-70)/W0):.94,fh=cmd?Math.max(.4,(H0-340)/H0):.88,tf=2*Math.tan(16*Math.PI/180),
+    fw=cmd?Math.max(.3,(W0-Math.min(W0*.54,920)-70)/W0):.8,fh=cmd?Math.max(.4,(H0-340)/H0):.88,tf=2*Math.tan(16*Math.PI/180),
     dist=(c,az)=>{const r=Math.ceil(n/c),bw=c*PW+10,bd=r*RD+10,pw=bw*Math.cos(az)+bd*Math.sin(az),pd=(bw*Math.sin(az)+bd*Math.cos(az))*Math.sin(EL)+12;return Math.max(pw/(fw*W0/H0),pd/fh)/tf*1.16};
   let cols=Math.min(2,n),AZ=.45;for(let c=cols;c<=Math.min(3,n);c++)[.15,.3,.45].forEach(a=>{if(dist(c,a)<dist(cols,AZ)){cols=c;AZ=a}});
   // tre divisioni: 3/4 di un quadrato visto in isometria, una per quarto; il quarto davanti (verso la camera) resta un giardino e non copre le altre
@@ -199,6 +199,8 @@ function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,PW=44,PD=36,ISO=n===3,
     P3.az3.push({x:cx,z:cz-PD/2+4,l:pl.nome,s:pl.s,c:'#'+ac.getHexString()})});
   if(ISO){const G=new T.Group();G.position.set(PW/2,0,RD/2);g.add(G);box(G,PW-3,.2,RD-3,grass,0,0,0);box(G,3,.1,RD-6,M(0xe4dccd),0,.2,0);box(G,PW-6,.1,3,M(0xe4dccd),0,.2,0);cyl(G,3,.6,cut,0,.2,0,24);
     [[-12,-12],[12,-12],[-12,12],[12,12],[-15,-4],[15,4],[-5,15],[5,-15]].forEach(([x,z],k)=>tree(G,x,z,.8+(k%3)*.15))}
-  P3.camGoal={r:dist(cols,AZ),el:EL};P3.tgGoal=new T.Vector3(0,3,2);P3.fx.push(t=>{if(!P3.user)P3.az=AZ+.1*Math.sin(t/15000)})}
+  P3.camGoal={r:dist(cols,AZ),el:EL};P3.tgGoal=new T.Vector3(0,3,2);
+  // all'apertura la camera parte già alla distanza giusta (prima arrivava da vicinissimo e sul telefono si vedeva solo un pezzo)
+  if(!P3.user&&P3.oc&&P3.cam.position.distanceTo(P3.oc.target)<P3.camGoal.r*.7){const r=P3.camGoal.r;P3.oc.target.copy(P3.tgGoal);P3.az0=AZ;P3.cam.position.set(r*Math.sin(AZ)*Math.cos(EL),3+r*Math.sin(EL),2+r*Math.cos(AZ)*Math.cos(EL))}P3.fx.push(t=>{if(!P3.user)P3.az=AZ+.1*Math.sin(t/15000)})}
 function p3azSet(S,host){host.querySelectorAll('.p3lab').forEach(e=>e.remove());P3.labs=(P3.az3||[]).map(r=>{const e=document.createElement('div');e.className='p3lab on az';e.style.setProperty('--c',r.c);
   e.innerHTML='<i></i><span>'+esc(r.l)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span>';host.append(e);return[e,r.x,13,r.z]})}

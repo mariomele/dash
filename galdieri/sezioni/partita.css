@@ -137,3 +137,8 @@ html[data-tema=scuro] .pcside .pfc .mini,html[data-tema=scuro] .pcside .pask a{b
 .pcdots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-top:6px}.pcdots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(127,127,127,.35);cursor:pointer;transition:width .3s}.pcdots button[aria-pressed=true]{width:22px;border-radius:4px;background:var(--me)}
 .pcslide.pfc{overflow:auto}
 @media (prefers-reduced-motion:reduce){.pcslide.nuova,.pcslide.nuova .pcsb>.card{animation:none}}
+/* i tabelloni 3D del gruppo e dei reparti fuori dalla copertina (telefono, ?classica): senza altezza propria restavano a 2px */
+.pbd.azienda,.pbd.sede{aspect-ratio:16/10}
+@media(max-width:620px){.pbd.azienda,.pbd.sede{aspect-ratio:1/1}}
+.pcmap .pbd.azienda,.pcmap .pbd.sede{aspect-ratio:auto}
+@media(max-width:620px){.pbd .p3lab.az,.pbd .p3lab.az.on{transform:translate(-50%,-100%) scale(.78);padding:4px 7px}.pbd .p3lab.az small{display:none}}

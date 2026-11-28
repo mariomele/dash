@@ -6746,8 +6746,8 @@ function p3(){
     const x=S.mode==='map'?(it.x-P3.c[0])*P3.s:it.x*16,z=S.mode==='map'?(it.y-P3.c[1])*P3.s:it.y*16;t.g.position.set(x,0,z)});
   Object.keys(P3.T).forEach(id=>{if(!seen[id]){P3.tw.remove(P3.T[id].g);delete P3.T[id]}});
   if(S.cam!=null&&!P3.user)P3.az=S.cam;if(S.mode==='sede')p3sedeSet(S,host);if(S.mode==='azienda')p3azSet(S,host);
-  const fit=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);r.domElement.style.width='100%';r.domElement.style.height='100%';P3.cam.aspect=w/h;if(host.closest('.pcmd'))P3.cam.setViewOffset(w,h,w*.27,-h*.13,w,h);else P3.cam.clearViewOffset();P3.cam.updateProjectionMatrix()};fit();
-  if(!P3.ro){P3.ro=new ResizeObserver(()=>{const h=r.domElement.parentNode;if(h){const w=h.clientWidth,hh=h.clientHeight;r.setSize(w,hh,false);P3.cam.aspect=w/Math.max(1,hh);if(h.closest('.pcmd'))P3.cam.setViewOffset(w,hh,w*.27,-hh*.13,w,hh);P3.cam.updateProjectionMatrix()}})}P3.ro.disconnect();P3.ro.observe(host);
+  if(S.mode!=='azienda'){P3.ho=.27;P3.vo=.13}const fit=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);r.domElement.style.width='100%';r.domElement.style.height='100%';P3.cam.aspect=w/h;if(host.closest('.pcmd'))P3.cam.setViewOffset(w,h,w*P3.ho,-h*P3.vo,w,h);else P3.cam.clearViewOffset();P3.cam.updateProjectionMatrix()};fit();
+  if(!P3.ro){P3.ro=new ResizeObserver(()=>{const h=r.domElement.parentNode;if(h){const w=h.clientWidth,hh=h.clientHeight;r.setSize(w,hh,false);P3.cam.aspect=w/Math.max(1,hh);if(h.closest('.pcmd'))P3.cam.setViewOffset(w,hh,w*P3.ho,-hh*P3.vo,w,hh);P3.cam.updateProjectionMatrix()}})}P3.ro.disconnect();P3.ro.observe(host);
   if(!P3.run){P3.run=1;P3.az0=P3.az0??.6;const v=new T.Vector3(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const loop=t=>{if(!r.domElement.isConnected){P3.run=0;return}requestAnimationFrame(loop);
       // camera: si avvicina dolcemente all'inquadratura della scena, finché l'utente non la prende in mano
@@ -6801,7 +6801,16 @@ function p3sedeSet(S,host){if(!P3.rm)return;const cur=S.cur,n=P3.rm.length,W=P3.
 // ===== La nostra azienda in 3D: ogni lotto ricostruisce in miniatura cosa fa l'azienda (o ciascuna divisione del gruppo).
 // L'allestimento viene dal tipo di attività (vetrina.js › hvTipo). Persone, macchine, camion e negozi seguono i dati veri
 // (dipendenti, prodotti in gamma, paesi serviti, sedi); quando un dato manca si usa una quantità media e l'etichetta non lo mostra.
-function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,cols=Math.min(3,n),rows=Math.ceil(n/cols),PW=44,PD=36;P3.sp=0;P3.ctr=[0,0];P3.az3=[];
+function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,PW=44,PD=36,ISO=n===3,RD=ISO?PW:PD,EL=ISO?.62:.72;
+  // disposizione: tra 1 fila, 2+1 (o colonna con 2 sedi) sceglie quella che, vista dalla camera, riempie meglio lo spazio libero (in copertina la slide copre la destra)
+  const hs=document.querySelector('.pbd .p3'),W0=hs&&hs.clientWidth||1200,H0=hs&&hs.clientHeight||700,cmd=!!(hs&&hs.closest('.pcmd')),
+    fw=cmd?Math.max(.3,(W0-Math.min(W0*.54,920)-70)/W0):.94,fh=cmd?Math.max(.4,(H0-340)/H0):.88,tf=2*Math.tan(16*Math.PI/180),
+    dist=(c,az)=>{const r=Math.ceil(n/c),bw=c*PW+10,bd=r*RD+10,pw=bw*Math.cos(az)+bd*Math.sin(az),pd=(bw*Math.sin(az)+bd*Math.cos(az))*Math.sin(EL)+12;return Math.max(pw/(fw*W0/H0),pd/fh)/tf*1.16};
+  let cols=Math.min(2,n),AZ=.45;for(let c=cols;c<=Math.min(3,n);c++)[.15,.3,.45].forEach(a=>{if(dist(c,a)<dist(cols,AZ)){cols=c;AZ=a}});
+  // tre divisioni: 3/4 di un quadrato visto in isometria, una per quarto; il quarto davanti (verso la camera) resta un giardino e non copre le altre
+  if(ISO){cols=2;AZ=Math.PI/4}const rows=Math.ceil(n/cols);
+  // in copertina il centro della scena va nel riquadro libero (come la mappa: 230px sotto la card del titolo, 110px sopra i nastri)
+  P3.ho=cmd?.5-(20+fw*W0/2)/W0:0;P3.vo=cmd?(230+fh*H0/2)/H0-.5:0;P3.sp=0;P3.ctr=[0,0];P3.az3=[];
   const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.82},o||{}));
   const cream=M(0xebe4d6),cut=M(0xcdbfa6),floorM=M(0xddd4c4),dark=M(0x3a3d44,{roughness:.45}),wood=M(0xb98b5a),steel=M(0xc9ced3,{roughness:.3,metalness:.55}),
     glass=M(0x9fc0d2,{roughness:.15,transparent:true,opacity:.6}),leaf=M(0x7fa65a),grass=M(0xd8dcc2),road=M(0x5b5e64,{roughness:.9}),skin=[0xf1c7a4,0xc68a62,0xe0ac83,0x7a4e33].map(c=>M(c,{roughness:.6}));
@@ -6811,8 +6820,8 @@ function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,cols=Math.min(3,n),row
   const person=(p,x,z,c,k)=>{const q=new T.Group();q.position.set(x,0,z);const b=new T.Mesh(new T.CapsuleGeometry(.45,.9,4,10),M(c,{roughness:.6}));b.position.y=1.15;const h=new T.Mesh(new T.SphereGeometry(.42,16,12),skin[k%4]);h.position.y=2.3;b.castShadow=h.castShadow=true;q.add(b,h);p.add(q);return q};
   const tree=(p,x,z,s=1)=>{cyl(p,.3*s,2*s,wood,x,0,z,8);ball(p,1.5*s,leaf,x,2.8*s,z)};
   const cl=(v,a,b,d)=>v==null?d:Math.max(a,Math.min(b,Math.round(v)));
-  const BW=cols*PW+10,BD=rows*PD+10,base=new T.Mesh(new T.RoundedBoxGeometry(BW,3,BD,4,1.4),M(0xefe8da,{roughness:.9}));base.position.y=-1.5;base.receiveShadow=true;g.add(base);
-  P.forEach((pl,i)=>{const G=new T.Group(),cx=(i%cols-(cols-1)/2)*PW,cz=(Math.floor(i/cols)-(rows-1)/2)*PD,ac=new T.Color(p3col(pl.c)),acM=M(ac),glow=M(0x23262c,{emissive:ac,emissiveIntensity:.9}),pp=[];G.position.set(cx,0,cz);g.add(G);
+  const BW=cols*PW+10,BD=rows*RD+10,base=new T.Mesh(new T.RoundedBoxGeometry(BW,3,BD,4,1.4),M(0xefe8da,{roughness:.9}));base.position.y=-1.5;base.receiveShadow=true;g.add(base);
+  P.forEach((pl,i)=>{const G=new T.Group(),cx=(i%cols-((ISO?cols:Math.min(cols,n-Math.floor(i/cols)*cols))-1)/2)*PW,cz=(Math.floor(i/cols)-(rows-1)/2)*RD,ac=new T.Color(p3col(pl.c)),acM=M(ac),glow=M(0x23262c,{emissive:ac,emissiveIntensity:.9}),pp=[];G.position.set(cx,0,cz);g.add(G);
     const np=cl(pl.emp&&Math.log2(pl.emp)*1.5,3,14,5),nm=cl(pl.gam&&pl.gam/6,2,6,3),nt=cl(pl.cty&&pl.cty/20,1,4,1),ns=cl(pl.sedi,3,8,4),zr=PD/2-5;
     box(G,PW-3,.2,PD-3,grass,0,0,0);box(G,PW-3,.1,4,road,0,.2,zr);
     // camion sulla strada: più paesi serviti, più camion
@@ -6875,7 +6884,9 @@ function p3az(S,T){const g=P3.ground,P=S.plots,n=P.length,cols=Math.min(3,n),row
       for(let k=0;k<3;k++)box(G,1.6,1.2,1.6,M(0xc79a5b),10+k*2.4,0,2);crowd(np,-16,8,-11,1)}
     if(!['rete','concessionaria','carburanti','noleggio'].includes(K))P3.fx.push(t=>pp.forEach((q,j)=>{q.position.y=Math.abs(Math.sin(t/300+j))*.18;q.rotation.y=Math.sin(t/2200+j)}));
     P3.az3.push({x:cx,z:cz-PD/2+4,l:pl.nome,s:pl.s,c:'#'+ac.getHexString()})});
-  P3.camGoal={r:Math.max(160,Math.max(BW,BD*1.5)*(n>2?2.6:2.05)),el:.8};P3.tgGoal=new T.Vector3(0,3,2);P3.fx.push(t=>{if(!P3.user)P3.az=.55+.3*Math.sin(t/15000)})}
+  if(ISO){const G=new T.Group();G.position.set(PW/2,0,RD/2);g.add(G);box(G,PW-3,.2,RD-3,grass,0,0,0);box(G,3,.1,RD-6,M(0xe4dccd),0,.2,0);box(G,PW-6,.1,3,M(0xe4dccd),0,.2,0);cyl(G,3,.6,cut,0,.2,0,24);
+    [[-12,-12],[12,-12],[-12,12],[12,12],[-15,-4],[15,4],[-5,15],[5,-15]].forEach(([x,z],k)=>tree(G,x,z,.8+(k%3)*.15))}
+  P3.camGoal={r:dist(cols,AZ),el:EL};P3.tgGoal=new T.Vector3(0,3,2);P3.fx.push(t=>{if(!P3.user)P3.az=AZ+.1*Math.sin(t/15000)})}
 function p3azSet(S,host){host.querySelectorAll('.p3lab').forEach(e=>e.remove());P3.labs=(P3.az3||[]).map(r=>{const e=document.createElement('div');e.className='p3lab on az';e.style.setProperty('--c',r.c);
   e.innerHTML='<i></i><span>'+esc(r.l)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span>';host.append(e);return[e,r.x,13,r.z]})}
 
